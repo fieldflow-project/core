@@ -38,12 +38,3 @@
 * CRUD для справочников (контрагенты, транспорт, водители)
 * Жизненный цикл заявок (State Machine)
 * Дашборд диспетчера
-
-### Что делать после замены:
-1. Сохрани файл (`Ctrl + S`).
-2. Сделай коммит:
-   ```bash
-   git add README.md
-   git commit -m "docs: replace default Laravel readme with project description and roadmap"
-   git push origin main
-   ```
