@@ -10,8 +10,8 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use App\Models\TransportRequest;
 
-#[Table('locations')];
-#[Fillable['name', 'type', 'address', 'latitude', 'longitude', 'is_active', ]];
+#[Table('locations')]
+#[Fillable(['name', 'type', 'address', 'latitude', 'longitude', 'is_active', ])]
 class Location extends Model
 {
     public function transportRequestsFrom(): HasMany

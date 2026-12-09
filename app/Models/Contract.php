@@ -12,8 +12,8 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use App\Models\Counterparty;
 use App\Models\TransportRequest;
 
-#[Table('contracts')];
-#[Fillable['counterparty_id', 'number', 'signed_at', 'valid_until','amount_limit','status', ]];
+#[Table('contracts')]
+#[Fillable(['counterparty_id', 'number', 'signed_at', 'valid_until','amount_limit','status', ])]
 class Contract extends Model
 {
     public function counterparty(): BelongsTo

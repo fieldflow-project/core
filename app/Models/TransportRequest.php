@@ -16,8 +16,8 @@ use App\Models\Location;
 use App\Models\User;
 use App\Models\RequestStatusHistory;
 
-#[Table('transport_requests')];
-#[Fillable[
+#[Table('transport_requests')]
+#[Fillable([
     'counterparty_id',
     'contract_id',
     'cargo_type_id',
@@ -35,7 +35,7 @@ use App\Models\RequestStatusHistory;
     'estimated_cost',
     'estimated_fuel_l',
     'notes',
-]];
+])]
 class TransportRequest extends Model
 {
     public function counterparty(): BelongsTo

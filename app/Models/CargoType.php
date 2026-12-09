@@ -10,8 +10,8 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use App\Models\TransportRequest;
 
-#[Table('cargo_types')];
-#[Fillable['name', 'description', 'is_hazardous', ]];
+#[Table('cargo_types')]
+#[Fillable(['name', 'description', 'is_hazardous', ])]
 class CargoType extends Model
 {
     public function transportRequests(): HasMany

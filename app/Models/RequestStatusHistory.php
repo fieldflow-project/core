@@ -11,15 +11,15 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use App\Models\TransportRequest;
 use App\Models\User;
 
-#[Table('request_status_history')];
-#[Fillable[
+#[Table('request_status_history')]
+#[Fillable([
     'transport_request_id',
     'from_status',
     'to_status',
     'changed_by',
     'comment',
     'created_at',
-]];
+])]
 class RequestStatusHistory extends Model
 {
     public function transportRequest(): BelongsTo

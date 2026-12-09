@@ -10,8 +10,8 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use App\Models\Trip;
 
-#[Table('vehicles')];
-#[Fillable['place_number', 'type', 'capacity_kg', 'fuel_consumption_per_100km', 'status', 'is_active', ]];
+#[Table('vehicles')]
+#[Fillable(['place_number', 'type', 'capacity_kg', 'fuel_consumption_per_100km', 'status', 'is_active', ])]
 class Vehicle extends Model
 {
     public function trips(): HasMany
