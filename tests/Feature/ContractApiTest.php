@@ -6,12 +6,12 @@ namespace Tests\Feature;
 
 use App\Models\Contract;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Tests\TestCase;
+use Tests\Feature\ApiTestCase;
+use App\Models\User;
+use Laravel\Sanctum\Sanctum;
 
-class ContractApiTest extends TestCase
+class ContractApiTest extends ApiTestCase
 {
-	use RefreshDatabase;
-
 	public function test_can_get_list_of_contracts(): void
 	{
 		Contract::factory()->count(5)->create();

@@ -6,12 +6,12 @@ namespace Tests\Feature;
 
 use App\Models\Counterparty;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Tests\TestCase;
+use Tests\Feature\ApiTestCase;
+use App\Models\User;
+use Laravel\Sanctum\Sanctum;
 
-class CounterpartyApiTest extends TestCase
+class CounterpartyApiTest extends ApiTestCase
 {
-	use RefreshDatabase;
-
 	public function test_can_get_list_of_counterparties(): void
 	{
 		Counterparty::factory()->count(5)->create();

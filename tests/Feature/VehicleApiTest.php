@@ -6,13 +6,13 @@ namespace Tests\Feature;
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Foundation\Testing\WithFaker;
-use Tests\TestCase;
+use Tests\Feature\ApiTestCase;
 use App\Models\Vehicle;
+use App\Models\User;
+use Laravel\Sanctum\Sanctum;
 
-class VehicleApiTest extends TestCase
+class VehicleApiTest extends ApiTestCase
 {
-	use RefreshDatabase;
-
 	public function test_can_get_list_of_vehicles(): void
 	{
 		$vehicleData = Vehicle::factory()->create();

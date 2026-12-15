@@ -1,18 +1,17 @@
 <?php
 
-declare(strict_type=1);
+declare(strict_types=1);
 
 namespace Tests\Feature;
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Foundation\Testing\WithFaker;
-use Tests\TestCase;
+use Tests\Feature\ApiTestCase;
 use App\Models\CargoType;
+use App\Models\User;
 
-class CargoTypeApiTest extends TestCase
+class CargoTypeApiTest extends ApiTestCase
 {
-	use RefreshDatabase;
-
 	public function test_can_get_list_of_cargo_types(): void
 	{
 		$cargoTypeData = CargoType::factory()->create();

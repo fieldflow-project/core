@@ -5,13 +5,12 @@ declare(strict_types=1);
 namespace Tests\Feature;
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Tests\TestCase;
+use Tests\Feature\ApiTestCase;
 use App\Models\Driver;
+use App\Models\User;
 
-class DriverApiTest extends TestCase
+class DriverApiTest extends ApiTestCase
 {
-	use RefreshDatabase;
-
 	public function test_can_get_list_of_drivers(): void
 	{
 		$driverData = Driver::factory()->create();

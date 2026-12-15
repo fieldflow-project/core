@@ -5,13 +5,12 @@ declare(strict_types=1);
 namespace Tests\Feature;
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Tests\TestCase;
+use Tests\Feature\ApiTestCase;
 use App\Models\Location;
+use App\Models\User;
 
-class LocationApiTest extends TestCase
+class LocationApiTest extends ApiTestCase
 {
-	use RefreshDatabase;
-
 	public function test_can_get_list_of_locations(): void
 	{
 		$locationData = Location::factory()->create();
