@@ -1,12 +1,12 @@
 <?php
 
-declare(strict_type=1);
+declare(strict_types=1);
 
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Models\Counterparty;
-use App\Resourсes\Counterparty\Resource as CounterpartyResource;
+use App\Http\Resources\Counterparty\Resource as CounterpartyResource;
 use App\Http\Requests\Counterparty\StoreRequest;
 use App\Http\Requests\Counterparty\UpdateRequest;
 use Illuminate\Http\JsonResponse;
@@ -29,7 +29,7 @@ class CounterpartyController extends Controller
 			->setStatusCode(201);
     }
 
-    public function show(Counterparty $counterparty): JsonResponse
+    public function show(Counterparty $counterparty): CounterpartyResource
     {
 		return (new CounterpartyResource($counterparty));
     }

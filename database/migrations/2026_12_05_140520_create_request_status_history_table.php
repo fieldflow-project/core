@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_type=1);
+declare(strict_types=1);
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
@@ -18,7 +18,6 @@ return new class extends Migration
             $table->integer('transport_request_id')->unsigned();
             $table->string('from_status');
             $table->string('to_status');
-            $table->integer('changed_by')->unsigned();
             $table->text('comment')->nullable();
             $table->timestamp('created_at')->useCurrent();
 

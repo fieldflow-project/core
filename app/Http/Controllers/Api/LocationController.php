@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_type=1);
+declare(strict_types=1);
 
 namespace App\Http\Controllers\Api;
 
@@ -16,14 +16,14 @@ class LocationController extends Controller
 {
     public function index()
     {
-		$locations = Location::pagenate(15);
+		$locations = Location::paginate(15);
 		
 		return LocationResource::collection($locations);
     }
 
-    public function store(StoreRequest $request): LocationResource
+    public function store(StoreRequest $request): JsonResponse
     {
-        $location = Location::query()->create($request->validated);
+        $location = Location::query()->create($request->validated());
 		
 		return (new LocationResource($location))
 			->response()
@@ -37,7 +37,7 @@ class LocationController extends Controller
 
     public function update(UpdateRequest $request, Location $location): LocationResource
     {
-        $location->update($request->validated);
+        $location->update($request->validated());
 		
 		return (new LocationResource($location));
     }

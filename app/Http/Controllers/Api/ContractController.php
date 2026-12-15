@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
@@ -14,35 +16,38 @@ class ContractController extends Controller
 {
     public function index()
     {
-        $contracts = Contract::pagenate(15);
+        $contracts = Contract::paginate(15);
 		
 		return ContractResource::collection($contracts);
     }
 
     public function store(StoreRequest $request)
     {
-        $contract = Contract::query()->create($request->validated);
+        $contract = Contract::query()->create($request->validated());
 		
-		return (new ContractRecourse($contract))
+		return (new ContractResource($contract))
 			->response()
 			->setStatusCode(201);
     }
 
     public function show(Contract $contract)
     {
-        return (new ContractRecourse($contract));
+        return (new ContractResource($contract));
     }
 
     public function update(UpdateRequest $request, Contract $contract)
     {
-        $contract->update()
+        $contract->update($request->validated());
+
+        return (new ContractResource($contract));
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
     public function destroy(Contract $contract)
     {
-        //
+        $contract->delete();
+		
+		return response()
+			->noContent()
+			->setStatusCode(204);
     }
 }

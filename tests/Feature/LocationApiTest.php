@@ -1,0 +1,77 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Tests\Feature;
+
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\TestCase;
+use App\Models\Location;
+
+class LocationApiTest extends TestCase
+{
+	use RefreshDatabase;
+
+	public function test_can_get_list_of_locations(): void
+	{
+		$locationData = Location::factory()->create();
+
+		$response = $this->getJson('/api/locations');
+
+		$response->assertStatus(200)
+                ->assertJsonCount(1, 'data')
+                ->assertJsonPath('data.0.name', $locationData->name);
+	}
+	
+	public function test_can_create_location(): void
+	{
+		$locationData = Location::factory()->raw();
+		
+		$response = $this->postJson('/api/locations', $locationData);
+
+		$response->assertStatus(201)
+				 ->assertJsonPath('data.name', $locationData['name']);
+				 
+		$this->assertDatabaseHas('locations', ['name' => $locationData['name']]);
+	}
+
+	public function test_cannot_create_location_with_invalid_data(): void
+	{
+		$locationData = Location::factory()->raw();
+		
+		$locationData['name'] = null;
+
+		$response = $this->postJson('/api/locations', $locationData);
+
+		$response->assertStatus(422)->assertJsonValidationErrors('name');
+	}
+	
+	public function test_can_get_location(): void
+	{
+        $locationData = Location::factory()->create();
+
+		$response = $this->getJson("/api/locations/{$locationData->id}");
+
+		$response->assertStatus(200)
+				 ->assertJsonPath('data.name', $locationData->name);
+				 
+		$this->assertDatabaseHas('locations', ['name' => $locationData->name]);
+	}
+	
+	public function test_can_update_location(): void
+	{
+        $locationData = Location::factory()->create();
+        
+		$locationData->name = "{$locationData->name} тестовый";
+		
+        $response = $this->putJson("/api/locations/{$locationData->id}", $locationData->toArray());
+
+        $response->assertStatus(200)
+                 ->assertJsonPath('data.name', $locationData->name);
+                 
+        $this->assertDatabaseHas('locations', [
+            'id' => $locationData->id,
+            'name' => $locationData->name,
+        ]);
+	}
+}

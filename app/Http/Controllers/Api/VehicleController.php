@@ -1,10 +1,12 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Models\Vehicle;
-use App\Resourсes\Counterparty\Resource as VehicleResource;
+use App\Http\Resources\Vehicle\Resource as VehicleResource;
 use App\Http\Requests\Vehicle\StoreRequest;
 use App\Http\Requests\Vehicle\UpdateRequest;
 use Illuminate\Http\JsonResponse;
@@ -13,17 +15,14 @@ class VehicleController extends Controller
 {
     public function index()
     {
-		$vehicles = Vehicle::pagenate(15);
+		$vehicles = Vehicle::paginate(15);
 		
 		return VehicleResource::collection($vehicles);
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(StoreRequest $request): VehicleResource
+    public function store(StoreRequest $request): JsonResponse
     {
-        $vehicle = Vehicle::query()->create($request->validated);
+        $vehicle = Vehicle::query()->create($request->validated());
 		
 		return (new VehicleResource($vehicle))
 			->response()
@@ -35,16 +34,13 @@ class VehicleController extends Controller
         return (new VehicleResource($vehicle));
     }
 
-    public function update(UpdateStore $request, Vehicle $vehicle): VehicleResource
+    public function update(UpdateRequest $request, Vehicle $vehicle): VehicleResource
     {
-        $vehicle=>update($request->validated);
+        $vehicle->update($request->validated());
 		
 		return (new VehicleResource($vehicle));
     }
 
-    /**
-     * Remove the specified resource from storage.
-s     */
     public function destroy(Vehicle $vehicle): JsonResponse
     {
         $vehicle->delete();

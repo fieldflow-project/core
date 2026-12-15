@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_type=1);
+
 namespace Database\Factories;
 
 use App\Models\User;

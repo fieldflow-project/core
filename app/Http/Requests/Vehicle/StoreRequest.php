@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_type=1);
+declare(strict_types=1);
 
 namespace App\Http\Requests\Vehicle;
 
@@ -20,7 +20,7 @@ class StoreRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'plate_number' => ['required', 'string', 'max:255', Rule::unique('plate_number')],
+            'plate_number' => ['required', 'string', 'max:20', 'unique:vehicles,plate_number'],
             'type' => [Rule::enum(VehicleType::class)],
             'capacity_kg' => ['required', 'numeric', ],
             'fuel_consumption_per_100km' => ['required', 'numeric', ],

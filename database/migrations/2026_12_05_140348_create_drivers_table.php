@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_type=1);
+declare(strict_types=1);
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
@@ -15,11 +15,11 @@ return new class extends Migration
     {
         Schema::create('drivers', function (Blueprint $table) {
             $table->id();
-            $table->integer('user_id')->unsigned()->nullable();
+            $table->foreignId('user_id')->nullable()->constrained()->nullOnDelete();
             $table->string('full_name');
             $table->string('phone');
-            $table->integer('license_number')->unsigned();
-            $table->string('license_category');
+            $table->string('license_number', 20)->unique();
+            $table->string('license_category', 2);
             $table->enum('status', ['available', 'on_trip', 'vacation'])->default('available')->index();
             $table->timestamps();
         });

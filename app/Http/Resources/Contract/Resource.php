@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_type=1);
+declare(strict_types=1);
 
 namespace App\Http\Resources\Contract;
 
@@ -12,12 +12,14 @@ class Resource extends JsonResource
     public function toArray(Request $request): array
     {
         return [
-			'counterparty_id' => ['required', 'numeric', ],
-			'number' => ['required', 'numeric', ],
-			'signed_at' => ['required', 'datetime', ],
-			'valid_until' => ['required', 'string', 'max:250',],
-			'amount_limit' => ['required', 'string', 'max:250',],
-			'status' => ['required', 'string', 'max:15',],
+            'id' => $this->id,
+            'counterparty_id' => $this->counterparty_id,
+            'number' => $this->number,
+            'signed_at' => $this->signed_at?->toIso8601String(),
+            'valid_until' => $this->valid_until?->toIso8601String(),
+            'amount_limit' => (float) $this->amount_limit,
+            'status' => $this->status,
+            'created_at' => $this->created_at?->toDateTimeString(),
 		];
     }
 }

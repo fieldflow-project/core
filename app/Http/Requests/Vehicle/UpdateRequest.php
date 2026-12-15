@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_type=1);
+declare(strict_types=1);
 
 namespace App\Http\Requests\Vehicle;
 
@@ -19,10 +19,8 @@ class UpdateRequest extends FormRequest
 
     public function rules(): array
     {
-		$vehicleId = $this->route('vehicle')->id;
-
         return [
-            'plate_number' => ['required', 'string', 'max:255', Rule::unique('plate_number')->ignore($vehicleId)],
+            'plate_number' => ['required', 'string', 'max:20', Rule::unique('vehicles', 'plate_number')->ignore($this->vehicle)],
             'type' => [Rule::enum(VehicleType::class)],
             'capacity_kg' => ['required', 'numeric', ],
             'fuel_consumption_per_100km' => ['required', 'numeric', ],

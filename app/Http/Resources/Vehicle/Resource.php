@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Http\Resources\Vehicle;
 
 use Illuminate\Http\Request;
@@ -7,11 +9,6 @@ use Illuminate\Http\Resources\Json\JsonResource;
 
 class Resource extends JsonResource
 {
-    /**
-     * Transform the resource into an array.
-     *
-     * @return array<string, mixed>
-     */
     public function toArray(Request $request): array
     {
         return [
@@ -22,7 +19,6 @@ class Resource extends JsonResource
             'fuelConsumptionPer100km' => $this->fuel_consumption_per_100km,
             'status' => $this->status,
             'is_active' => $this->isActive,
-
-		]
+		];
     }
 }

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Http\Resources\CargoType;
 
 use Illuminate\Http\Request;

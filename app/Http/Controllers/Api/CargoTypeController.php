@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
@@ -14,30 +16,30 @@ class CargoTypeController extends Controller
 {
     public function index()
     {
-		$cargoType = CargoType::paganate(15);
+		$cargoType = CargoType::paginate(15);
 		
 		return CargoTypeResource::collection($cargoType);
     }
 
-    public function store(StoreRequest $request): CargoTypeResource
+    public function store(StoreRequest $request): JsonResponse
     {
-        $cargoType = CargoType::query()->create($request->validated);
+        $cargoType = CargoType::query()->create($request->validated());
 		
-		return (new CargoTypeResource::collection($cargoType))
+		return (new CargoTypeResource($cargoType))
 			->response()
 			->setStatusCode(201);
     }
 
     public function show(CargoType $cargoType): CargoTypeResource
     {
-		return (new CargoTypeResource::collection($cargoType));
+		return (new CargoTypeResource($cargoType));
     }
 
     public function update(UpdateRequest $request, CargoType $cargoType): CargoTypeResource
     {
-		$cargoType->update($request->validated);
+		$cargoType->update($request->validated());
 		
-		return (new CargoTypeResource::collection($cargoType));
+		return (new CargoTypeResource($cargoType));
     }
 
     public function destroy(CargoType $cargoType): JsonResponse

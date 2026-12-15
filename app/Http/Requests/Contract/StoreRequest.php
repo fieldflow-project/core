@@ -1,12 +1,12 @@
 <?php
 
-declare(strict_type=1);
+declare(strict_types=1);
 
 namespace App\Http\Requests\Contract;
 
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
-use App\Http\Enums\ContractStatus;
+use App\Enums\ContractStatus;
 use Illuminate\Validation\Rule;
 
 class StoreRequest extends FormRequest
@@ -20,11 +20,11 @@ class StoreRequest extends FormRequest
     {
         return [
 			'counterparty_id' => ['required', 'numeric', Rule::exists('counterparties', 'id'),],
-			'number' => ['required', 'numeric', ],
-			'signed_at' => ['required', 'datetime', ],
-			'valid_until' => ['required', 'string', 'max:250',],
-			'amount_limit' => ['required', 'string', 'max:250',],
-			'status' => [Rule::enum(ContractStatus::class)],
+			'number' => ['required', 'string', ],
+			'signed_at' => ['required', 'date', ],
+			'valid_until' => ['required', 'date', 'after:signed_at', ],
+			'amount_limit' => ['required', 'numeric', ],
+			'status' => ['required', Rule::enum(ContractStatus::class)],
 		];
     }
 }
