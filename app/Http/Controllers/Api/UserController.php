@@ -17,14 +17,14 @@ class UserController extends Controller
 {
     public function index(): AnonymousResourceCollection
     {
-        $this->authorizeAdmin();
+        $this->authorize('viewAny', User::class);
 
         return UserResource::collection(User::paginate(15));
     }
 
     public function store(StoreRequest $request): JsonResponse
     {
-        $this->authorizeAdmin();
+        $this->authorize('create', User::class);
 
         $data = $request->validated();
         $data['password'] = Hash::make($data['password']);
@@ -38,14 +38,14 @@ class UserController extends Controller
 
     public function show(User $user): UserResource
     {
-        $this->authorizeAdmin();
+        $this->authorize('view', $user);
 
         return new UserResource($user);
     }
 
     public function update(UpdateRequest $request, User $user): UserResource
     {
-        $this->authorizeAdmin();
+        $this->authorize('update', $user);
 
         $data = $request->validated();
 
@@ -62,21 +62,10 @@ class UserController extends Controller
 
     public function destroy(User $user): JsonResponse
     {
-        $this->authorizeAdmin();
-
-        if (auth()->id() === $user->id) {
-            return response()->json(['message' => 'Нельзя удалить самого себя.'], 403);
-        }
+        $this->authorize('delete', $user);
 
         $user->delete();
 
         return response()->json(['message' => 'Пользователь удалён.']);
-    }
-
-    private function authorizeAdmin(): void
-    {
-        if (auth()->user()->role !== 'admin') {
-            abort(403, 'Только администратор может управлять пользователями.');
-        }
     }
 }

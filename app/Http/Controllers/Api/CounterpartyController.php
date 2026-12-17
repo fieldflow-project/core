@@ -15,6 +15,8 @@ class CounterpartyController extends Controller
 {
     public function index()
     {
+		$this->authorize('viewAny', Counterparty::class);
+		
 		$counterparties = Counterparty::paginate(15);
 
         return CounterpartyResource::collection($counterparties);
@@ -22,6 +24,8 @@ class CounterpartyController extends Controller
 
     public function store(StoreRequest $request): JsonResponse
     {
+		$this->authorize('create', Counterparty::class);
+
         $counterparty = Counterparty::query()->create($request->validated());
 		
 		return (new CounterpartyResource($counterparty))
@@ -31,11 +35,15 @@ class CounterpartyController extends Controller
 
     public function show(Counterparty $counterparty): CounterpartyResource
     {
+		$this->authorize('view', $counterparty);
+
 		return (new CounterpartyResource($counterparty));
     }
 
     public function update(UpdateRequest $request, Counterparty $counterparty): CounterpartyResource
     {
+		$this->authorize('update', $counterparty);
+
 		$counterparty->update($request->validated());
 		
 		return (new CounterpartyResource($counterparty));
@@ -43,6 +51,8 @@ class CounterpartyController extends Controller
 
     public function destroy(Counterparty $counterparty): JsonResponse
     {
+		$this->authorize('delete', $counterparty);
+
         $counterparty->delete();
 		
 		return response()->noContent()

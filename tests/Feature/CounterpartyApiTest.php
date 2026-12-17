@@ -22,7 +22,7 @@ class CounterpartyApiTest extends ApiTestCase
                 ->assertJsonCount(5, 'data');
 	}
 	
-	public function test_can_create_counterparty(): void
+	public function test_admin_can_create_counterparty(): void
 	{
 		$counterpartyData = Counterparty::factory()->raw();
 
@@ -32,6 +32,31 @@ class CounterpartyApiTest extends ApiTestCase
 				 ->assertJsonPath('data.name', $counterpartyData['name']);
 				 
 		$this->assertDatabaseHas('counterparties', ['inn' => $counterpartyData['inn']]);
+	}
+
+	public function test_manager_can_create_counterparty(): void
+	{
+		Sanctum::actingAs(User::factory()->manager()->create());
+
+		$counterpartyData = Counterparty::factory()->raw();
+
+		$response = $this->postJson('/api/counterparties', $counterpartyData);
+		
+		$response->assertStatus(201)
+				 ->assertJsonPath('data.name', $counterpartyData['name']);
+				 
+		$this->assertDatabaseHas('counterparties', ['inn' => $counterpartyData['inn']]);
+	}
+
+	public function test_driver_cannot_create_counterparty(): void
+	{
+		Sanctum::actingAs(User::factory()->driver()->create());
+
+		$counterpartyData = Counterparty::factory()->raw();
+
+		$response = $this->postJson('/api/counterparties', $counterpartyData);
+		
+		$response->assertStatus(403);
 	}
 
 	public function test_can_get_counterparty(): void
@@ -46,7 +71,7 @@ class CounterpartyApiTest extends ApiTestCase
 		$this->assertDatabaseHas('counterparties', ['inn' => $counterpartyData->inn]);
 	}
 
-	public function test_cannot_create_counterparty_with_invalid_data(): void
+	public function test_admin_cannot_create_counterparty_with_invalid_data(): void
 	{
 		$counterpartyData = Counterparty::factory()->raw();
 		
@@ -58,7 +83,7 @@ class CounterpartyApiTest extends ApiTestCase
 			->assertJsonValidationErrors('name');
 	}
 
-	public function test_can_update_counterparty(): void
+	public function test_admin_can_update_counterparty(): void
 	{
         $counterpartyData = Counterparty::factory()->create();
 		
@@ -75,7 +100,7 @@ class CounterpartyApiTest extends ApiTestCase
         ]);
 	}
 	
-	public function test_cannot_create_counterparty_with_duplicate_inn(): void
+	public function test_admin_cannot_create_counterparty_with_duplicate_inn(): void
 	{
 		$counterpartyData = Counterparty::factory()->create();
 
@@ -85,5 +110,19 @@ class CounterpartyApiTest extends ApiTestCase
 
 		$response->assertStatus(422)
                 ->assertJsonValidationErrors('inn');
+	}
+
+	
+	public function test_dispatcher_cannot_create_counterparty(): void
+	{
+		Sanctum::actingAs(User::factory()->dispatcher()->create());
+
+        $counterpartyData = Counterparty::factory()->create();
+		
+		$counterpartyData->name = "{$counterpartyData->name} тестовый";
+        
+        $response = $this->putJson("/api/counterparties/{$counterpartyData->id}", $counterpartyData->toArray());
+
+		$response->assertStatus(403);
 	}
 }

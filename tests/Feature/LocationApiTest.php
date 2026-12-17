@@ -8,10 +8,11 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\Feature\ApiTestCase;
 use App\Models\Location;
 use App\Models\User;
+use Laravel\Sanctum\Sanctum;
 
 class LocationApiTest extends ApiTestCase
 {
-	public function test_can_get_list_of_locations(): void
+	public function test_admin_can_get_list_of_locations(): void
 	{
 		$locationData = Location::factory()->create();
 
@@ -22,7 +23,7 @@ class LocationApiTest extends ApiTestCase
                 ->assertJsonPath('data.0.name', $locationData->name);
 	}
 	
-	public function test_can_create_location(): void
+	public function test_admin_can_create_location(): void
 	{
 		$locationData = Location::factory()->raw();
 		
@@ -33,8 +34,19 @@ class LocationApiTest extends ApiTestCase
 				 
 		$this->assertDatabaseHas('locations', ['name' => $locationData['name']]);
 	}
+	
+	public function test_manager_cannot_create_location(): void
+	{
+		Sanctum::actingAs(User::factory()->manager()->create());
 
-	public function test_cannot_create_location_with_invalid_data(): void
+		$locationData = Location::factory()->raw();
+		
+		$response = $this->postJson('/api/locations', $locationData);
+
+		$response->assertStatus(403);
+	}
+
+	public function test_admin_cannot_create_location_with_invalid_data(): void
 	{
 		$locationData = Location::factory()->raw();
 		
@@ -45,7 +57,7 @@ class LocationApiTest extends ApiTestCase
 		$response->assertStatus(422)->assertJsonValidationErrors('name');
 	}
 	
-	public function test_can_get_location(): void
+	public function test_admin_can_get_location(): void
 	{
         $locationData = Location::factory()->create();
 
@@ -57,7 +69,7 @@ class LocationApiTest extends ApiTestCase
 		$this->assertDatabaseHas('locations', ['name' => $locationData->name]);
 	}
 	
-	public function test_can_update_location(): void
+	public function test_admin_can_update_location(): void
 	{
         $locationData = Location::factory()->create();
         
@@ -72,5 +84,18 @@ class LocationApiTest extends ApiTestCase
             'id' => $locationData->id,
             'name' => $locationData->name,
         ]);
+	}
+	
+	public function test_manager_cannot_update_location(): void
+	{
+		Sanctum::actingAs(User::factory()->manager()->create());
+
+        $locationData = Location::factory()->create();
+        
+		$locationData->name = "{$locationData->name} тестовый";
+		
+        $response = $this->putJson("/api/locations/{$locationData->id}", $locationData->toArray());
+
+        $response->assertStatus(403);
 	}
 }

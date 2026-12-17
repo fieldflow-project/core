@@ -38,4 +38,19 @@ class UserFactory extends Factory
     {
         return $this->state(fn () => ['is_active' => false,]);
     }
+
+    public function dispatcher(): static
+    {
+        return $this->state(fn () => ['role' => UserRole::DISPATCHER->value]);
+    }
+
+    public function driver(): static
+    {
+        return $this->state(fn () => ['role' => UserRole::DRIVER->value]);
+    }
+
+    public function manager(): static
+    {
+        return $this->state(fn () => ['role' => UserRole::MANAGER->value]);
+    }
 }

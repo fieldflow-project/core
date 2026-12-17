@@ -9,11 +9,12 @@ use Illuminate\Foundation\Testing\WithFaker;
 use Tests\Feature\ApiTestCase;
 use App\Models\Vehicle;
 use App\Models\User;
+use App\Enums\UserRole;
 use Laravel\Sanctum\Sanctum;
 
 class VehicleApiTest extends ApiTestCase
 {
-	public function test_can_get_list_of_vehicles(): void
+	public function test_admin_can_get_list_of_vehicles(): void
 	{
 		$vehicleData = Vehicle::factory()->create();
 
@@ -24,7 +25,7 @@ class VehicleApiTest extends ApiTestCase
                 ->assertJsonPath('data.0.plateNumber', $vehicleData->plate_number);
 	}
 	
-	public function test_can_create_vehicle(): void
+	public function test_admin_can_create_vehicle(): void
 	{
 		$vehicleData = Vehicle::factory()->raw();
 		
@@ -35,8 +36,26 @@ class VehicleApiTest extends ApiTestCase
 				 
 		$this->assertDatabaseHas('vehicles', ['plate_number' => $vehicleData['plate_number']]);
 	}
+	
+	public function test_dispatcher_can_create_vehicle(): void
+	{
+		Sanctum::actingAs(User::factory()->dispatcher()->create());
 
-	public function test_cannot_create_vehicle_with_invalid_data(): void
+		$response = $this->postJson('/api/vehicles', Vehicle::factory()->raw());
+
+		$response->assertStatus(201);
+	}
+
+	public function test_driver_cannot_create_vehicle(): void
+	{
+		Sanctum::actingAs(User::factory()->driver()->create());
+
+		$response = $this->postJson('/api/vehicles', Vehicle::factory()->raw());
+
+		$response->assertStatus(403);
+	}	
+
+	public function test_admin_cannot_create_vehicle_with_invalid_data(): void
 	{
 		$vehicleData = Vehicle::factory()->raw();
 		
@@ -47,7 +66,7 @@ class VehicleApiTest extends ApiTestCase
 		$response->assertStatus(422)->assertJsonValidationErrors('plate_number');
 	}
 	
-	public function test_can_get_vehicle(): void
+	public function test_admin_can_get_vehicle(): void
 	{
         $vehicleData = Vehicle::factory()->create();
 
@@ -59,7 +78,7 @@ class VehicleApiTest extends ApiTestCase
 		$this->assertDatabaseHas('vehicles', ['plate_number' => $vehicleData->plate_number]);
 	}
 	
-	public function test_can_update_vehicle(): void
+	public function test_admin_can_update_vehicle(): void
 	{
         $vehicleData = Vehicle::factory()->create();
         
@@ -74,5 +93,18 @@ class VehicleApiTest extends ApiTestCase
             'id' => $vehicleData->id,
             'plate_number' => $vehicleData->plate_number,
         ]);
+	}
+	
+	public function test_manager_cannot_update_vehicle(): void
+	{
+		Sanctum::actingAs(User::factory()->manager()->create());
+
+        $vehicleData = Vehicle::factory()->create();
+        
+		$vehicleData->plate_number = "{$vehicleData->plate_number} тестовый";
+		
+        $response = $this->putJson("/api/vehicles/{$vehicleData->id}", $vehicleData->toArray());
+
+        $response->assertStatus(403);
 	}
 }

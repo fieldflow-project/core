@@ -16,6 +16,8 @@ class DriverController extends Controller
 {
     public function index()
     {
+		$this->authorize('viewAny', Driver::class);
+		
         $drivers = Driver::paginate(15);
 		
         return (DriverResource::collection($drivers));
@@ -23,6 +25,8 @@ class DriverController extends Controller
 
     public function store(StoreRequest $request): JsonResponse
     {
+		$this->authorize('create', Driver::class);
+
         $driver = Driver::query()->create($request->validated());
 		
         return (new DriverResource($driver))
@@ -32,11 +36,15 @@ class DriverController extends Controller
 
     public function show(Driver $driver): DriverResource
     {
+		$this->authorize('view', $driver);
+
         return (new DriverResource($driver));
     }
 
     public function update(UpdateRequest $request, Driver $driver): DriverResource
     {
+		$this->authorize('update', $driver);
+
         $driver->update($request->validated());
 		
         return (new DriverResource($driver));
@@ -44,6 +52,8 @@ class DriverController extends Controller
 
     public function destroy(Driver $driver): JsonResponse
     {
+		$this->authorize('delete', $driver);
+
         $driver->delete();
 		
         return response()

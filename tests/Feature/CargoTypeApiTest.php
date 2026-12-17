@@ -9,10 +9,11 @@ use Illuminate\Foundation\Testing\WithFaker;
 use Tests\Feature\ApiTestCase;
 use App\Models\CargoType;
 use App\Models\User;
+use Laravel\Sanctum\Sanctum;
 
 class CargoTypeApiTest extends ApiTestCase
 {
-	public function test_can_get_list_of_cargo_types(): void
+	public function test_admin_can_get_list_of_cargo_types(): void
 	{
 		$cargoTypeData = CargoType::factory()->create();
 
@@ -23,7 +24,7 @@ class CargoTypeApiTest extends ApiTestCase
                 ->assertJsonPath('data.0.name', $cargoTypeData['name']);
 	}
 	
-	public function test_can_create_cargo_type(): void
+	public function test_admin_can_create_cargo_type(): void
 	{
 		$cargoTypeData = CargoType::factory()->raw();
 		
@@ -34,8 +35,33 @@ class CargoTypeApiTest extends ApiTestCase
 				 
 		$this->assertDatabaseHas('cargo_types', ['name' => $cargoTypeData['name']]);
 	}
+	
+	public function test_dispatcher_can_create_cargo_type(): void
+	{
+		Sanctum::actingAs(User::factory()->dispatcher()->create());
+		
+		$cargoTypeData = CargoType::factory()->raw();
+		
+		$response = $this->postJson('/api/cargo-types', $cargoTypeData);
 
-	public function test_cannot_create_cargo_type_with_invalid_data(): void
+		$response->assertStatus(201)
+				 ->assertJsonPath('data.name', $cargoTypeData['name']);
+				 
+		$this->assertDatabaseHas('cargo_types', ['name' => $cargoTypeData['name']]);
+	}
+
+	public function test_manager_cannot_create_cargo_type(): void
+	{
+		Sanctum::actingAs(User::factory()->manager()->create());
+
+		$cargoTypeData = CargoType::factory()->raw();
+
+		$response = $this->postJson('/api/cargo-types', $cargoTypeData);
+
+		$response->assertStatus(403);
+	}
+
+	public function test_admin_cannot_create_cargo_type_with_invalid_data(): void
 	{
 		$cargoTypeData = CargoType::factory()->raw();
 		
@@ -46,7 +72,7 @@ class CargoTypeApiTest extends ApiTestCase
 		$response->assertStatus(422)->assertJsonValidationErrors('name');
 	}
 	
-	public function test_can_get_cargo_type(): void
+	public function test_admin_can_get_cargo_type(): void
 	{
         $cargoTypeData = CargoType::factory()->create();
 
@@ -58,7 +84,7 @@ class CargoTypeApiTest extends ApiTestCase
 		$this->assertDatabaseHas('cargo_types', ['name' => $cargoTypeData->name]);
 	}
 	
-	public function test_can_update_cargo_type(): void
+	public function test_admin_can_update_cargo_type(): void
 	{
         $cargoTypeData = CargoType::factory()->create();
         
@@ -73,5 +99,18 @@ class CargoTypeApiTest extends ApiTestCase
             'id' => $cargoTypeData->id,
             'name' => $cargoTypeData->name,
         ]);
+	}
+	
+	public function test_driver_cannot_update_cargo_type(): void
+	{
+		Sanctum::actingAs(User::factory()->driver()->create());
+
+        $cargoTypeData = CargoType::factory()->create();
+        
+		$cargoTypeData->name = "{$cargoTypeData->name} тестовый";
+		
+        $response = $this->putJson("/api/cargo-types/{$cargoTypeData->id}", $cargoTypeData->toArray());
+
+        $response->assertStatus(403);
 	}
 }

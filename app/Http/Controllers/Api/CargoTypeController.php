@@ -16,6 +16,8 @@ class CargoTypeController extends Controller
 {
     public function index()
     {
+		$this->authorize('viewAny', CargoType::class);
+		
 		$cargoType = CargoType::paginate(15);
 		
 		return CargoTypeResource::collection($cargoType);
@@ -23,6 +25,8 @@ class CargoTypeController extends Controller
 
     public function store(StoreRequest $request): JsonResponse
     {
+		$this->authorize('create', CargoType::class);
+
         $cargoType = CargoType::query()->create($request->validated());
 		
 		return (new CargoTypeResource($cargoType))
@@ -32,11 +36,15 @@ class CargoTypeController extends Controller
 
     public function show(CargoType $cargoType): CargoTypeResource
     {
+		$this->authorize('view', $cargoType);
+
 		return (new CargoTypeResource($cargoType));
     }
 
     public function update(UpdateRequest $request, CargoType $cargoType): CargoTypeResource
     {
+		$this->authorize('update', $cargoType);
+
 		$cargoType->update($request->validated());
 		
 		return (new CargoTypeResource($cargoType));
@@ -44,6 +52,8 @@ class CargoTypeController extends Controller
 
     public function destroy(CargoType $cargoType): JsonResponse
     {
+		$this->authorize('delete', $cargoType);
+
         $cargoType->delete();
 		
 		return response()
