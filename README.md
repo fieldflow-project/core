@@ -31,10 +31,14 @@
    ./vendor/bin/sail artisan migrate
    ```
    
+## 📚 API Documentation
+Swagger UI: [http://localhost:8000/api/documentation](http://localhost:8000/api/documentation)
+
+Для авторизации в Swagger UI используйте токен, полученный через `POST /api/login`.
 ## 📈 Roadmap (План развития)
 ### ☑ Инициализация ядра (Laravel + Sail + PostgreSQL)
-* [х] Проектирование схемы БД (миграции и модели)
+* [x] Проектирование схемы БД (миграции и модели)
 * [x] Реализация аутентификации и ролей (RBAC)
-* [х] CRUD для справочников (контрагенты, транспорт, водители)
+* [x] CRUD для справочников (контрагенты, транспорт, водители)
 * [] Жизненный цикл заявок (State Machine)
 * [] Дашборд диспетчера

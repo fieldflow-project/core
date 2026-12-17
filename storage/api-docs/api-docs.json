@@ -1,0 +1,1580 @@
+{
+    "openapi": "3.0.0",
+    "info": {
+        "title": "FieldFlow Core API",
+        "description": "API системы управления грузовыми перевозками",
+        "version": "1.0.0"
+    },
+    "paths": {
+        "/api/login": {
+            "post": {
+                "tags": [
+                    "Auth"
+                ],
+                "summary": "Авторизация",
+                "operationId": "222b2625838e3c57e017987f73598fda",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "email": {
+                                        "type": "string",
+                                        "format": "email",
+                                        "example": "admin@fieldflow.local"
+                                    },
+                                    "password": {
+                                        "type": "string",
+                                        "format": "password",
+                                        "example": "password"
+                                    }
+                                },
+                                "required": [
+                                    "email",
+                                    "password"
+                                ]
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "Успешный вход (token + user)"
+                    },
+                    "401": {
+                        "description": "Неверный email или пароль"
+                    },
+                    "403": {
+                        "description": "Пользователь заблокирован"
+                    },
+                    "422": {
+                        "description": "Ошибка валидации"
+                    }
+                },
+                "security": []
+            }
+        },
+        "/api/logout": {
+            "post": {
+                "tags": [
+                    "Auth"
+                ],
+                "summary": "Выход из системы (удаление текущего токена)",
+                "operationId": "ad65cbbd4e9f201619eae184a5961a98",
+                "responses": {
+                    "200": {
+                        "description": "Токен удален"
+                    },
+                    "401": {
+                        "description": "Пользователь заблокирован"
+                    }
+                }
+            }
+        },
+        "/api/me": {
+            "post": {
+                "tags": [
+                    "Auth"
+                ],
+                "summary": "Получить текущего пользователя",
+                "operationId": "9c11687b92453c876155ea97978a9301",
+                "responses": {
+                    "200": {
+                        "description": "Успешный выход"
+                    },
+                    "401": {
+                        "description": "Пользователь не авторизован"
+                    }
+                }
+            }
+        },
+        "/api/cargo-types": {
+            "get": {
+                "tags": [
+                    "CargoTypes"
+                ],
+                "summary": "Список типов груза",
+                "operationId": "129bc9dc7fd277605799f4fb34b94823",
+                "responses": {
+                    "200": {
+                        "description": "Успешный ответ"
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "CargoTypes"
+                ],
+                "summary": "Создать тип груза",
+                "operationId": "61db19ab81e4830cee4f5af7a5d61119",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "name": {
+                                        "type": "string",
+                                        "example": "Нефть"
+                                    },
+                                    "description": {
+                                        "type": "string",
+                                        "nullable": true,
+                                        "example": "Нефтепродукты готовые к транспортировке"
+                                    },
+                                    "is_hazardous": {
+                                        "type": "boolean",
+                                        "example": true
+                                    }
+                                },
+                                "required": [
+                                    "name"
+                                ]
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "201": {
+                        "description": "Создано"
+                    },
+                    "422": {
+                        "description": "Ошибка валидации"
+                    },
+                    "403": {
+                        "description": "Доступ запрещён"
+                    }
+                }
+            }
+        },
+        "/api/cargo-types/{cargoType}": {
+            "get": {
+                "tags": [
+                    "CargoTypes"
+                ],
+                "summary": "Получить тип груза",
+                "operationId": "c24a9df75a0c91d53c5e948f3269645b",
+                "parameters": [
+                    {
+                        "name": "cargoType",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Успешный ответ"
+                    },
+                    "404": {
+                        "description": "Не найдено"
+                    }
+                }
+            },
+            "put": {
+                "tags": [
+                    "CargoTypes"
+                ],
+                "summary": "Обновить тип груза",
+                "operationId": "7dc3bda14649a2b7e8ee9a00f7df244d",
+                "parameters": [
+                    {
+                        "name": "cargoType",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "name": {
+                                        "type": "string",
+                                        "example": "Нефть"
+                                    },
+                                    "description": {
+                                        "type": "string",
+                                        "nullable": true,
+                                        "example": "Нефтепродукты готовые к транспортировке"
+                                    },
+                                    "is_hazardous": {
+                                        "type": "boolean",
+                                        "example": true
+                                    }
+                                },
+                                "required": [
+                                    "name"
+                                ]
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "Обновлено"
+                    },
+                    "422": {
+                        "description": "Ошибка валидации"
+                    },
+                    "403": {
+                        "description": "Доступ запрещён"
+                    }
+                }
+            },
+            "delete": {
+                "tags": [
+                    "CargoTypes"
+                ],
+                "summary": "Удалить тип груза",
+                "operationId": "450462cc9a8fae49783e942f0ac06612",
+                "parameters": [
+                    {
+                        "name": "cargoType",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "Удалено"
+                    },
+                    "403": {
+                        "description": "Доступ запрещён"
+                    }
+                }
+            }
+        },
+        "/api/contracts": {
+            "get": {
+                "tags": [
+                    "Contracts"
+                ],
+                "summary": "Список контрактов",
+                "operationId": "971f1fdec41a8eaf0830d94e9ee15496",
+                "responses": {
+                    "200": {
+                        "description": "Успешный ответ"
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "Contracts"
+                ],
+                "summary": "Создать контракт",
+                "operationId": "73a91076ec6423051d986a4149fa8d87",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "counterparty_id": {
+                                        "type": "integer",
+                                        "example": 1
+                                    },
+                                    "number": {
+                                        "type": "string",
+                                        "example": "ДОГ-1234/5678"
+                                    },
+                                    "signed_at": {
+                                        "type": "string",
+                                        "format": "date-time",
+                                        "example": "2026-12-17T21:12:33Z"
+                                    },
+                                    "valid_until": {
+                                        "type": "string",
+                                        "format": "date-time",
+                                        "example": "2026-12-31T21:12:33Z"
+                                    },
+                                    "amount_limit": {
+                                        "type": "number",
+                                        "format": "float",
+                                        "example": 1500000.5
+                                    },
+                                    "status": {
+                                        "type": "string",
+                                        "enum": [
+                                            "active",
+                                            "expired",
+                                            "closed"
+                                        ],
+                                        "example": "active"
+                                    }
+                                },
+                                "required": [
+                                    "counterparty_id"
+                                ]
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "201": {
+                        "description": "Создано"
+                    },
+                    "422": {
+                        "description": "Ошибка валидации"
+                    },
+                    "403": {
+                        "description": "Доступ запрещён"
+                    }
+                }
+            }
+        },
+        "/api/contracts/{contract}": {
+            "get": {
+                "tags": [
+                    "Contracts"
+                ],
+                "summary": "Получить контракт",
+                "operationId": "3efe2c45b2170cb9f4400d6dd66106fd",
+                "parameters": [
+                    {
+                        "name": "contract",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Успешный ответ"
+                    },
+                    "404": {
+                        "description": "Не найдено"
+                    }
+                }
+            },
+            "put": {
+                "tags": [
+                    "Contracts"
+                ],
+                "summary": "Обновить контракт",
+                "operationId": "3e85ddb8b10c94bb01c376bb06f4be03",
+                "parameters": [
+                    {
+                        "name": "contract",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "counterparty_id": {
+                                        "type": "integer",
+                                        "example": 1
+                                    },
+                                    "number": {
+                                        "type": "string",
+                                        "example": "ДОГ-1234/5678"
+                                    },
+                                    "signed_at": {
+                                        "type": "string",
+                                        "format": "date-time",
+                                        "example": "2026-12-17T21:12:33Z"
+                                    },
+                                    "valid_until": {
+                                        "type": "string",
+                                        "format": "date-time",
+                                        "example": "2026-12-31T21:12:33Z"
+                                    },
+                                    "amount_limit": {
+                                        "type": "number",
+                                        "format": "float",
+                                        "example": 1500000.5
+                                    },
+                                    "status": {
+                                        "type": "string",
+                                        "enum": [
+                                            "active",
+                                            "expired",
+                                            "closed"
+                                        ],
+                                        "example": "active"
+                                    }
+                                },
+                                "required": [
+                                    "counterparty_id"
+                                ]
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "Обновлено"
+                    },
+                    "422": {
+                        "description": "Ошибка валидации"
+                    },
+                    "403": {
+                        "description": "Доступ запрещён"
+                    }
+                }
+            },
+            "delete": {
+                "tags": [
+                    "Contracts"
+                ],
+                "summary": "Удалить контракт",
+                "operationId": "d1ff21f53377f46c99d6cf407e68ca14",
+                "parameters": [
+                    {
+                        "name": "contract",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "Удалено"
+                    },
+                    "403": {
+                        "description": "Доступ запрещён"
+                    }
+                }
+            }
+        },
+        "/api/counterparties": {
+            "get": {
+                "tags": [
+                    "Counterparties"
+                ],
+                "summary": "Список контрагентов",
+                "operationId": "1c3c4639542ce4c2a76bef3bd75643f5",
+                "responses": {
+                    "200": {
+                        "description": "Успешный ответ"
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "Counterparties"
+                ],
+                "summary": "Создать контрагента",
+                "operationId": "8bafb14e59a4d9c46b0a42cd452445e3",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "name": {
+                                        "type": "string",
+                                        "example": "ООО \"Нефть\""
+                                    },
+                                    "inn": {
+                                        "type": "string",
+                                        "nullable": true,
+                                        "example": "1234567890"
+                                    },
+                                    "contact_person": {
+                                        "type": "string",
+                                        "nullable": true
+                                    },
+                                    "phone": {
+                                        "type": "string",
+                                        "nullable": true
+                                    },
+                                    "email": {
+                                        "type": "string",
+                                        "nullable": true
+                                    },
+                                    "address": {
+                                        "type": "string",
+                                        "nullable": true
+                                    },
+                                    "is_active": {
+                                        "type": "boolean",
+                                        "example": true
+                                    }
+                                },
+                                "required": [
+                                    "name"
+                                ]
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "201": {
+                        "description": "Создано"
+                    },
+                    "422": {
+                        "description": "Ошибка валидации"
+                    },
+                    "403": {
+                        "description": "Доступ запрещён"
+                    }
+                }
+            }
+        },
+        "/api/counterparties/{counterparty}": {
+            "get": {
+                "tags": [
+                    "Counterparties"
+                ],
+                "summary": "Получить контрагента",
+                "operationId": "3f8443ffb74620b90370e6fa1fc7c997",
+                "parameters": [
+                    {
+                        "name": "counterparty",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Успешный ответ"
+                    },
+                    "404": {
+                        "description": "Не найдено"
+                    }
+                }
+            },
+            "put": {
+                "tags": [
+                    "Counterparties"
+                ],
+                "summary": "Обновить контрагента",
+                "operationId": "6a81d36b9b3b8b0a257fc754ef85f90c",
+                "parameters": [
+                    {
+                        "name": "counterparty",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "name": {
+                                        "type": "string"
+                                    },
+                                    "inn": {
+                                        "type": "string",
+                                        "nullable": true
+                                    },
+                                    "contact_person": {
+                                        "type": "string",
+                                        "nullable": true
+                                    },
+                                    "phone": {
+                                        "type": "string",
+                                        "nullable": true
+                                    },
+                                    "email": {
+                                        "type": "string",
+                                        "nullable": true
+                                    },
+                                    "address": {
+                                        "type": "string",
+                                        "nullable": true
+                                    },
+                                    "is_active": {
+                                        "type": "boolean",
+                                        "example": true
+                                    }
+                                },
+                                "required": [
+                                    "name"
+                                ]
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "Обновлено"
+                    },
+                    "422": {
+                        "description": "Ошибка валидации"
+                    },
+                    "403": {
+                        "description": "Доступ запрещён"
+                    }
+                }
+            },
+            "delete": {
+                "tags": [
+                    "Counterparties"
+                ],
+                "summary": "Удалить контрагента",
+                "operationId": "b2a2d160382d0009e3906f0ec0bffd3f",
+                "parameters": [
+                    {
+                        "name": "counterparty",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "Удалено"
+                    },
+                    "403": {
+                        "description": "Доступ запрещён"
+                    }
+                }
+            }
+        },
+        "/api/drivers": {
+            "get": {
+                "tags": [
+                    "Drivers"
+                ],
+                "summary": "Список водителей",
+                "operationId": "a75c8627a59b2479de780c37b0c06e03",
+                "responses": {
+                    "200": {
+                        "description": "Успешный ответ"
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "Drivers"
+                ],
+                "summary": "Создать водителя",
+                "operationId": "829ed7a657b54c9727b94e7b814c2497",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "user_id": {
+                                        "type": "integer",
+                                        "example": 1
+                                    },
+                                    "full_name": {
+                                        "type": "string",
+                                        "example": "Иванов Иван Иванович"
+                                    },
+                                    "phone": {
+                                        "type": "string",
+                                        "example": "+78985462341"
+                                    },
+                                    "license_number": {
+                                        "type": "string",
+                                        "example": "1234567890"
+                                    },
+                                    "license_category": {
+                                        "type": "string",
+                                        "enum": [
+                                            "B",
+                                            "C",
+                                            "CE",
+                                            "D",
+                                            "DE",
+                                            "E"
+                                        ],
+                                        "example": "CE"
+                                    },
+                                    "status": {
+                                        "type": "string",
+                                        "enum": [
+                                            "available",
+                                            "on_trip",
+                                            "vacation"
+                                        ],
+                                        "example": "available"
+                                    }
+                                },
+                                "required": [
+                                    "name"
+                                ]
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "201": {
+                        "description": "Создано"
+                    },
+                    "422": {
+                        "description": "Ошибка валидации"
+                    },
+                    "403": {
+                        "description": "Доступ запрещён"
+                    }
+                }
+            }
+        },
+        "/api/drivers/{driver}": {
+            "get": {
+                "tags": [
+                    "Drivers"
+                ],
+                "summary": "Получить водителя",
+                "operationId": "932db1d376b0d2c39ea954063cc0b390",
+                "parameters": [
+                    {
+                        "name": "driver",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Успешный ответ"
+                    },
+                    "404": {
+                        "description": "Не найдено"
+                    }
+                }
+            },
+            "put": {
+                "tags": [
+                    "Drivers"
+                ],
+                "summary": "Обновить водителя",
+                "operationId": "85776da13712c2962c2b760fa40552dd",
+                "parameters": [
+                    {
+                        "name": "counterparty",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "user_id": {
+                                        "type": "integer",
+                                        "example": 1
+                                    },
+                                    "full_name": {
+                                        "type": "string",
+                                        "example": "Иванов Иван Иванович"
+                                    },
+                                    "phone": {
+                                        "type": "string",
+                                        "example": "+78985462341"
+                                    },
+                                    "license_number": {
+                                        "type": "string",
+                                        "example": "1234567890"
+                                    },
+                                    "license_category": {
+                                        "type": "string",
+                                        "enum": [
+                                            "B",
+                                            "C",
+                                            "CE",
+                                            "D",
+                                            "DE",
+                                            "E"
+                                        ],
+                                        "example": "CE"
+                                    },
+                                    "status": {
+                                        "type": "string",
+                                        "enum": [
+                                            "available",
+                                            "on_trip",
+                                            "vacation"
+                                        ],
+                                        "example": "available"
+                                    }
+                                },
+                                "required": [
+                                    "user_id"
+                                ]
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "Обновлено"
+                    },
+                    "422": {
+                        "description": "Ошибка валидации"
+                    },
+                    "403": {
+                        "description": "Доступ запрещён"
+                    }
+                }
+            },
+            "delete": {
+                "tags": [
+                    "Drivers"
+                ],
+                "summary": "Удалить водителя",
+                "operationId": "ac7a4a6a3d6bdd4145338527b23f76da",
+                "parameters": [
+                    {
+                        "name": "driver",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "Удалено"
+                    },
+                    "403": {
+                        "description": "Доступ запрещён"
+                    }
+                }
+            }
+        },
+        "/api/locations": {
+            "get": {
+                "tags": [
+                    "Locations"
+                ],
+                "summary": "Список локаций",
+                "operationId": "4a95f25c1e13530115fd3fd6961b92de",
+                "responses": {
+                    "200": {
+                        "description": "Успешный ответ"
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "Locations"
+                ],
+                "summary": "Создать локацию",
+                "operationId": "2e940d1dad83fe7c7fb5a308a7f6d84a",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "name": {
+                                        "type": "string",
+                                        "example": "Нефтебаза №1"
+                                    },
+                                    "type": {
+                                        "type": "string",
+                                        "enum": [
+                                            "field",
+                                            "warehouse",
+                                            "terminal"
+                                        ],
+                                        "example": "terminal"
+                                    },
+                                    "address": {
+                                        "type": "string",
+                                        "example": "г. Москва, д. 1"
+                                    },
+                                    "latitude": {
+                                        "type": "number",
+                                        "format": "float",
+                                        "example": 55.7558
+                                    },
+                                    "longitude": {
+                                        "type": "number",
+                                        "format": "float",
+                                        "example": 37.6173
+                                    },
+                                    "is_active": {
+                                        "type": "boolean",
+                                        "example": true
+                                    }
+                                },
+                                "required": [
+                                    "name"
+                                ]
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "201": {
+                        "description": "Создано"
+                    },
+                    "422": {
+                        "description": "Ошибка валидации"
+                    },
+                    "403": {
+                        "description": "Доступ запрещён"
+                    }
+                }
+            }
+        },
+        "/api/locations/{location}": {
+            "get": {
+                "tags": [
+                    "Locations"
+                ],
+                "summary": "Получить локацию",
+                "operationId": "f167a429e4fe99e390b7f6e5fb2a0b0e",
+                "parameters": [
+                    {
+                        "name": "counterparty",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Успешный ответ"
+                    },
+                    "404": {
+                        "description": "Не найдено"
+                    }
+                }
+            },
+            "put": {
+                "tags": [
+                    "Locations"
+                ],
+                "summary": "Обновить локацию",
+                "operationId": "879c97824fb3fbada5295f184e5385b9",
+                "parameters": [
+                    {
+                        "name": "counterparty",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "name": {
+                                        "type": "string",
+                                        "example": "Нефтебаза №1"
+                                    },
+                                    "type": {
+                                        "type": "string",
+                                        "enum": [
+                                            "field",
+                                            "warehouse",
+                                            "terminal"
+                                        ],
+                                        "example": "terminal"
+                                    },
+                                    "address": {
+                                        "type": "string",
+                                        "example": "г. Москва, д. 1"
+                                    },
+                                    "latitude": {
+                                        "type": "number",
+                                        "format": "float",
+                                        "example": 55.7558
+                                    },
+                                    "longitude": {
+                                        "type": "number",
+                                        "format": "float",
+                                        "example": 37.6173
+                                    },
+                                    "is_active": {
+                                        "type": "boolean",
+                                        "example": true
+                                    }
+                                },
+                                "required": [
+                                    "name"
+                                ]
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "Обновлено"
+                    },
+                    "422": {
+                        "description": "Ошибка валидации"
+                    },
+                    "403": {
+                        "description": "Доступ запрещён"
+                    }
+                }
+            },
+            "delete": {
+                "tags": [
+                    "Locations"
+                ],
+                "summary": "Удалить локацию",
+                "operationId": "b087bde5ca5fc36bf09597126337778c",
+                "parameters": [
+                    {
+                        "name": "counterparty",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "Удалено"
+                    },
+                    "403": {
+                        "description": "Доступ запрещён"
+                    }
+                }
+            }
+        },
+        "/api/users": {
+            "get": {
+                "tags": [
+                    "Users"
+                ],
+                "summary": "Список пользователей",
+                "operationId": "566aed8efb436ca506e0ef51a032ecd9",
+                "responses": {
+                    "200": {
+                        "description": "Успешный ответ"
+                    },
+                    "403": {
+                        "description": "Доступ запрещён (не админ)"
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "Users"
+                ],
+                "summary": "Создать пользователя",
+                "operationId": "be551c1d694a01c164966f58bfa77013",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "name": {
+                                        "type": "string",
+                                        "example": "Иван Иванов"
+                                    },
+                                    "email": {
+                                        "type": "string",
+                                        "format": "email",
+                                        "example": "ivan@fieldflow.local"
+                                    },
+                                    "password": {
+                                        "type": "string",
+                                        "format": "password",
+                                        "example": "password123"
+                                    },
+                                    "password_confirmation": {
+                                        "type": "string",
+                                        "format": "password",
+                                        "example": "password123"
+                                    },
+                                    "role": {
+                                        "type": "string",
+                                        "enum": [
+                                            "admin",
+                                            "dispatcher",
+                                            "manager",
+                                            "driver"
+                                        ],
+                                        "example": "dispatcher"
+                                    },
+                                    "is_active": {
+                                        "type": "boolean",
+                                        "example": true
+                                    }
+                                },
+                                "required": [
+                                    "name",
+                                    "email",
+                                    "password",
+                                    "password_confirmation",
+                                    "role"
+                                ]
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "201": {
+                        "description": "Создано"
+                    },
+                    "403": {
+                        "description": "Доступ запрещён"
+                    },
+                    "422": {
+                        "description": "Ошибка валидации"
+                    }
+                }
+            }
+        },
+        "/api/users/{user}": {
+            "get": {
+                "tags": [
+                    "Users"
+                ],
+                "summary": "Получить пользователя",
+                "operationId": "f310aa35b9243239c65dbc8b8f4b135e",
+                "parameters": [
+                    {
+                        "name": "user",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Получен"
+                    },
+                    "403": {
+                        "description": "Доступ запрещён (не админ)"
+                    },
+                    "404": {
+                        "description": "Пользователь не найден"
+                    }
+                }
+            },
+            "put": {
+                "tags": [
+                    "Users"
+                ],
+                "summary": "Обновить пользователя",
+                "operationId": "f1f65c5e73cb0b10fdd850447b672c28",
+                "parameters": [
+                    {
+                        "name": "user",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "name": {
+                                        "type": "string",
+                                        "example": "Иван Иванов"
+                                    },
+                                    "email": {
+                                        "type": "string",
+                                        "format": "email",
+                                        "example": "ivan@fieldflow.local"
+                                    },
+                                    "password": {
+                                        "type": "string",
+                                        "format": "password",
+                                        "nullable": true,
+                                        "example": "password123"
+                                    },
+                                    "password_confirmation": {
+                                        "type": "string",
+                                        "format": "password",
+                                        "nullable": true,
+                                        "example": "password123"
+                                    },
+                                    "role": {
+                                        "type": "string",
+                                        "enum": [
+                                            "admin",
+                                            "dispatcher",
+                                            "manager",
+                                            "driver"
+                                        ],
+                                        "example": "dispatcher"
+                                    },
+                                    "is_active": {
+                                        "type": "boolean",
+                                        "example": true
+                                    }
+                                },
+                                "required": [
+                                    "name",
+                                    "email",
+                                    "role"
+                                ]
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "Обновлен"
+                    },
+                    "401": {
+                        "description": "Не авторизован"
+                    },
+                    "403": {
+                        "description": "Доступ запрещён (не админ)"
+                    },
+                    "404": {
+                        "description": "Пользователь не найден"
+                    },
+                    "422": {
+                        "description": "Ошибка валидации"
+                    }
+                }
+            },
+            "delete": {
+                "tags": [
+                    "Users"
+                ],
+                "summary": "Удалить пользователя",
+                "operationId": "cf641f0b739211ff3a1c21b1ef310591",
+                "parameters": [
+                    {
+                        "name": "user",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Пользователь удален"
+                    },
+                    "403": {
+                        "description": "Нельзя удалить админа"
+                    },
+                    "404": {
+                        "description": "Пользователь не найден"
+                    }
+                }
+            }
+        },
+        "/api/vehicles": {
+            "get": {
+                "tags": [
+                    "Vehicles"
+                ],
+                "summary": "Список транспортных средств",
+                "operationId": "043b3ce51f006f946511103cfe1c2ca1",
+                "responses": {
+                    "200": {
+                        "description": "Успешный ответ"
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "Vehicles"
+                ],
+                "summary": "Создать транспортное средство",
+                "operationId": "74e9ae3e5f1ee2f69f3a177820d204b9",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "plate_number": {
+                                        "type": "string",
+                                        "example": "РОМ 1234"
+                                    },
+                                    "type": {
+                                        "type": "string",
+                                        "enum": [
+                                            "truck",
+                                            "tanker",
+                                            "trailer"
+                                        ],
+                                        "example": "truck"
+                                    },
+                                    "capacity_kg": {
+                                        "type": "number",
+                                        "format": "float",
+                                        "example": 20000.5
+                                    },
+                                    "fuel_consumption_per_100km": {
+                                        "type": "number",
+                                        "format": "float",
+                                        "example": 25.5
+                                    },
+                                    "status": {
+                                        "type": "string",
+                                        "enum": [
+                                            "available",
+                                            "in_use",
+                                            "maintenance"
+                                        ],
+                                        "example": "available"
+                                    },
+                                    "is_active": {
+                                        "type": "boolean",
+                                        "example": true
+                                    }
+                                },
+                                "required": [
+                                    "plate_number"
+                                ]
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "201": {
+                        "description": "Создано"
+                    },
+                    "422": {
+                        "description": "Ошибка валидации"
+                    },
+                    "403": {
+                        "description": "Доступ запрещён"
+                    }
+                }
+            }
+        },
+        "/api/vehicles/{vehicle}": {
+            "get": {
+                "tags": [
+                    "Vehicles"
+                ],
+                "summary": "Получить транспортное средство",
+                "operationId": "2d7291bedeeb73a49905966effb2dee4",
+                "parameters": [
+                    {
+                        "name": "vehilce",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Успешный ответ"
+                    },
+                    "404": {
+                        "description": "Не найдено"
+                    }
+                }
+            },
+            "put": {
+                "tags": [
+                    "Vehicles"
+                ],
+                "summary": "Обновить транспортное средство",
+                "operationId": "82a1b2a717b16eb7e08a86288a7f8093",
+                "parameters": [
+                    {
+                        "name": "vehicle",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "plate_number": {
+                                        "type": "string",
+                                        "example": "РОМ 1234"
+                                    },
+                                    "type": {
+                                        "type": "string",
+                                        "enum": [
+                                            "truck",
+                                            "tanker",
+                                            "trailer"
+                                        ],
+                                        "example": "truck"
+                                    },
+                                    "capacity_kg": {
+                                        "type": "number",
+                                        "format": "float",
+                                        "example": 20000.5
+                                    },
+                                    "fuel_consumption_per_100km": {
+                                        "type": "number",
+                                        "format": "float",
+                                        "example": 25.5
+                                    },
+                                    "status": {
+                                        "type": "string",
+                                        "enum": [
+                                            "available",
+                                            "in_use",
+                                            "maintenance"
+                                        ],
+                                        "example": "available"
+                                    },
+                                    "is_active": {
+                                        "type": "boolean",
+                                        "example": true
+                                    }
+                                },
+                                "required": [
+                                    "plate_number"
+                                ]
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "Обновлено"
+                    },
+                    "422": {
+                        "description": "Ошибка валидации"
+                    },
+                    "403": {
+                        "description": "Доступ запрещён"
+                    }
+                }
+            },
+            "delete": {
+                "tags": [
+                    "Vehicles"
+                ],
+                "summary": "Удалить транспортное средство",
+                "operationId": "495952c6402028fab9f82c080af676ad",
+                "parameters": [
+                    {
+                        "name": "vehicle",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "Удалено"
+                    },
+                    "403": {
+                        "description": "Доступ запрещён"
+                    }
+                }
+            }
+        }
+    },
+    "components": {
+        "securitySchemes": {
+            "sanctum": {
+                "type": "apiKey",
+                "description": "Enter token in format (Bearer <token>)",
+                "name": "Authorization",
+                "in": "header"
+            }
+        }
+    },
+    "tags": [
+        {
+            "name": "Auth",
+            "description": "Auth"
+        },
+        {
+            "name": "CargoTypes",
+            "description": "CargoTypes"
+        },
+        {
+            "name": "Contracts",
+            "description": "Contracts"
+        },
+        {
+            "name": "Counterparties",
+            "description": "Counterparties"
+        },
+        {
+            "name": "Drivers",
+            "description": "Drivers"
+        },
+        {
+            "name": "Locations",
+            "description": "Locations"
+        },
+        {
+            "name": "Users",
+            "description": "Users"
+        },
+        {
+            "name": "Vehicles",
+            "description": "Vehicles"
+        }
+    ],
+    "security": [
+        {
+            "sanctum": []
+        }
+    ]
+}
