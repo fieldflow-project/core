@@ -7,6 +7,7 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Models\Counterparty;
 use App\Http\Resources\Counterparty\Resource as CounterpartyResource;
+use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 use App\Http\Requests\Counterparty\StoreRequest;
 use App\Http\Requests\Counterparty\UpdateRequest;
 use Illuminate\Http\JsonResponse;

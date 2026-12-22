@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_type=1);
+declare(strict_types=1);
 
 namespace App\Models;
 
@@ -26,6 +26,17 @@ use App\Models\Driver;
 ])]
 class Trip extends Model
 {
+
+	protected function casts(): array
+	{
+		return [
+			'started_at' => 'datetime',
+			'completed_at' => 'datetime',
+			'actual_distance_km' => 'float',
+			'actual_fuel_l' => 'float',
+		];
+	}
+
     public function transportRequest(): BelongsTo
     {
         return $this->belongsTo(TransportRequest::class);

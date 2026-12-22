@@ -10,6 +10,7 @@ use Illuminate\Http\Request;
 use App\Http\Resources\CargoType\Resource as CargoTypeResource;
 use App\Http\Requests\CargoType\StoreRequest;
 use App\Http\Requests\CargoType\UpdateRequest;
+use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 use Illuminate\Http\JsonResponse;
 use OpenApi\Attributes as OA;
 
@@ -26,7 +27,7 @@ class CargoTypeController extends Controller
 			),
 		]
 	)]
-	public function index()
+	public function index(): AnonymousResourceCollection
     {
 		$this->authorize('viewAny', CargoType::class);
 		

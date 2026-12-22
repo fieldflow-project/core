@@ -16,7 +16,7 @@ return new class extends Migration
         Schema::create('request_status_history', function (Blueprint $table) {
             $table->id();
             $table->integer('transport_request_id')->unsigned();
-            $table->string('from_status');
+            $table->string('from_status')->nullable();
             $table->string('to_status');
             $table->text('comment')->nullable();
             $table->timestamp('created_at')->useCurrent();

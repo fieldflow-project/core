@@ -98,4 +98,11 @@ class LocationApiTest extends ApiTestCase
 
         $response->assertStatus(403);
 	}
+	
+	public function test_admin_cannot_create_location_with_invalid_coordinates(): void
+	{
+		$data = Location::factory()->raw(['latitude' => 999]);
+		$response = $this->postJson('/api/locations', $data);
+		$response->assertStatus(422)->assertJsonValidationErrors('latitude');
+	}
 }

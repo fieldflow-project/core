@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Enums;
 
-enum RequestStatus: string
+enum TransportRequestStatus: string
 {
     case NEW = 'new';
     case PLANNED = 'planned';

@@ -7,6 +7,7 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Models\Contract;
 use App\Http\Resources\Contract\Resource as ContractResource;
+use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 use App\Http\Requests\Contract\StoreRequest;
 use App\Http\Requests\Contract\UpdateRequest;
 use Illuminate\Http\JsonResponse;
@@ -25,7 +26,7 @@ class ContractController extends Controller
 			),
 		]
 	)]
-    public function index()
+    public function index(): AnonymousResourceCollection
     {
 		$this->authorize('viewAny', Contract::class);
 		

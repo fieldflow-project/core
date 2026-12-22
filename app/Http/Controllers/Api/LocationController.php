@@ -7,6 +7,7 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Models\Location;
 use Illuminate\Http\Request;
+use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 use App\Http\Resources\Location\Resource as LocationResource;
 use App\Http\Requests\Location\StoreRequest;
 use App\Http\Requests\Location\UpdateRequest;
@@ -26,7 +27,7 @@ class LocationController extends Controller
 			),
 		]
 	)]
-    public function index()
+    public function index(): AnonymousResourceCollection
     {
 		$this->authorize('viewAny', Location::class);
 		

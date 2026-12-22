@@ -8,6 +8,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Driver;
 use Illuminate\Http\Request;
 use App\Http\Resources\Driver\Resource as DriverResource;
+use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 use App\Http\Requests\Driver\StoreRequest;
 use App\Http\Requests\Driver\UpdateRequest;
 use Illuminate\Http\JsonResponse;
@@ -26,7 +27,7 @@ class DriverController extends Controller
 			),
 		]
 	)]
-    public function index()
+    public function index(): AnonymousResourceCollection
     {
 		$this->authorize('viewAny', Driver::class);
 		

@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_type=1);
+declare(strict_types=1);
 
 namespace App\Models;
 
@@ -22,6 +22,9 @@ use App\Models\User;
 ])]
 class RequestStatusHistory extends Model
 {
+	
+	public $timestamps = false;
+
     public function transportRequest(): BelongsTo
     {
         return $this->belongsTo(TransportRequest::class);

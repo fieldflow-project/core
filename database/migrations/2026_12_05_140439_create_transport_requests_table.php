@@ -8,9 +8,6 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
         Schema::create('transport_requests', function (Blueprint $table) {
@@ -21,7 +18,7 @@ return new class extends Migration
             $table->integer('from_location_id')->unsigned();
             $table->integer('to_location_id')->unsigned();
             $table->decimal('cargo_weight_kg', total: 8, places: 2);
-            $table->text('cargo_description');
+            $table->text('cargo_description')->nullable();
             $table->enum('priority', ['low', 'normal', 'high', 'critical',]);
             $table->datetime('requested_pickup_at');
             $table->datetime('requested_delivery_at');
@@ -50,7 +47,7 @@ return new class extends Migration
     /**
      * Reverse the migrations.
      */
-    public function down(): void
+     public function down(): void
     {
         Schema::dropIfExists('transport_requests');
     }
