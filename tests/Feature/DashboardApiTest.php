@@ -25,9 +25,9 @@ class DashboardApiTest extends ApiTestCase
         $response = $this->getJson('/api/dashboard/summary');
 
         $response->assertStatus(200)
-                 ->assertJsonPath('data.requests_by_status.new', 2)
-                 ->assertJsonPath('data.requests_by_status.planned', 3)
-                 ->assertJsonPath('data.total_requests', 5);
+            ->assertJsonPath('data.requests_by_status.new', 2)
+            ->assertJsonPath('data.requests_by_status.planned', 3)
+            ->assertJsonPath('data.total_requests', 5);
     }
 
     public function test_dispatcher_can_get_summary(): void
@@ -91,7 +91,7 @@ class DashboardApiTest extends ApiTestCase
         $response = $this->getJson('/api/dashboard/overdue');
 
         $response->assertStatus(200)
-                 ->assertJsonCount(1, 'data');
+            ->assertJsonCount(1, 'data');
     }
 
     // --- vehicle-load ---
@@ -110,7 +110,7 @@ class DashboardApiTest extends ApiTestCase
         $response = $this->getJson('/api/dashboard/vehicle-load');
 
         $response->assertStatus(200)
-                 ->assertJsonPath('data.0.id', $vehicle->id)
-                 ->assertJsonPath('data.0.active_trips_count', 1);
+            ->assertJsonPath('data.0.id', $vehicle->id)
+            ->assertJsonPath('data.0.active_trips_count', 1);
     }
 }

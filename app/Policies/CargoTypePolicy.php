@@ -4,10 +4,9 @@ declare(strict_types=1);
 
 namespace App\Policies;
 
+use App\Enums\UserRole;
 use App\Models\CargoType;
 use App\Models\User;
-use Illuminate\Auth\Access\Response;
-use App\Enums\UserRole;
 
 class CargoTypePolicy
 {

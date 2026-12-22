@@ -17,9 +17,9 @@ class Resource extends JsonResource
     public function toArray(Request $request): array
     {
         return [
-			'name' => $this->name,
-			'description' => $this->description,
-			'isHazardous' => $this->is_hazardous,
-		];
+            'name' => $this->name,
+            'description' => $this->description,
+            'isHazardous' => $this->is_hazardous,
+        ];
     }
 }

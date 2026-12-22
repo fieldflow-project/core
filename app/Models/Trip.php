@@ -4,14 +4,11 @@ declare(strict_types=1);
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Attributes\Table;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Attributes\Table;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use App\Models\TransportRequest;
-use App\Models\Vehicle;
-use App\Models\Driver;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 #[Table('trips')]
 #[Fillable([
@@ -27,17 +24,17 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 ])]
 class Trip extends Model
 {
-	use HasFactory;
+    use HasFactory;
 
-	protected function casts(): array
-	{
-		return [
-			'started_at' => 'datetime',
-			'completed_at' => 'datetime',
-			'actual_distance_km' => 'float',
-			'actual_fuel_l' => 'float',
-		];
-	}
+    protected function casts(): array
+    {
+        return [
+            'started_at' => 'datetime',
+            'completed_at' => 'datetime',
+            'actual_distance_km' => 'float',
+            'actual_fuel_l' => 'float',
+        ];
+    }
 
     public function transportRequest(): BelongsTo
     {

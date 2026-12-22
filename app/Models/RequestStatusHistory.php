@@ -4,12 +4,10 @@ declare(strict_types=1);
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Attributes\Table;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Attributes\Table;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use App\Models\TransportRequest;
-use App\Models\User;
 
 #[Table('request_status_history')]
 #[Fillable([
@@ -22,8 +20,7 @@ use App\Models\User;
 ])]
 class RequestStatusHistory extends Model
 {
-	
-	public $timestamps = false;
+    public $timestamps = false;
 
     public function transportRequest(): BelongsTo
     {

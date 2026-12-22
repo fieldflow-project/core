@@ -26,10 +26,10 @@ class AuthApiTest extends TestCase
         ]);
 
         $response->assertStatus(200)
-                 ->assertJsonStructure([
-                     'token',
-                     'user' => ['id', 'name', 'email', 'role'],
-                 ]);
+            ->assertJsonStructure([
+                'token',
+                'user' => ['id', 'name', 'email', 'role'],
+            ]);
     }
 
     public function test_cannot_login_invalid_password(): void
@@ -55,7 +55,7 @@ class AuthApiTest extends TestCase
         ]);
 
         $response->assertStatus(422)
-                 ->assertJsonValidationErrors('email');
+            ->assertJsonValidationErrors('email');
     }
 
     public function test_cannot_login_inactive(): void
@@ -79,10 +79,10 @@ class AuthApiTest extends TestCase
         $token = $user->createToken('auth_token')->plainTextToken;
 
         $response = $this->withHeader('Authorization', "Bearer {$token}")
-                         ->getJson('/api/me');
+            ->getJson('/api/me');
 
         $response->assertStatus(200)
-                 ->assertJsonPath('data.email', $user->email);
+            ->assertJsonPath('data.email', $user->email);
     }
 
     public function test_cannot_get_me_without_token(): void
@@ -98,7 +98,7 @@ class AuthApiTest extends TestCase
         $token = $user->createToken('auth_token')->plainTextToken;
 
         $response = $this->withHeader('Authorization', "Bearer {$token}")
-                         ->postJson('/api/logout');
+            ->postJson('/api/logout');
 
         $response->assertStatus(204);
         $this->assertDatabaseCount('personal_access_tokens', 0);

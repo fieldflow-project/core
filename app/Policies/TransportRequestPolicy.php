@@ -26,6 +26,7 @@ class TransportRequestPolicy
         if ($user->role === UserRole::DRIVER->value) {
             return $transportRequest->trip?->driver_id === $user->driver?->id;
         }
+
         return false;
     }
 
@@ -40,9 +41,10 @@ class TransportRequestPolicy
 
     public function update(User $user, TransportRequest $transportRequest): bool
     {
-        if (!in_array($transportRequest->status, ['new', 'planned'], true)) {
+        if (! in_array($transportRequest->status, ['new', 'planned'], true)) {
             return false;
         }
+
         return in_array($user->role, [
             UserRole::ADMIN->value,
             UserRole::DISPATCHER->value,
@@ -73,6 +75,7 @@ class TransportRequestPolicy
         if ($user->role === UserRole::DRIVER->value) {
             return $transportRequest->trip?->driver_id === $user->driver?->id;
         }
+
         return false;
     }
 
@@ -91,6 +94,7 @@ class TransportRequestPolicy
         if ($transportRequest->status === 'assigned') {
             return in_array($user->role, [UserRole::ADMIN->value, UserRole::DISPATCHER->value], true);
         }
+
         return in_array($user->role, [
             UserRole::ADMIN->value,
             UserRole::DISPATCHER->value,

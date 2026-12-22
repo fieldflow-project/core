@@ -24,7 +24,7 @@ class TripEstimatorTest extends TestCase
 
     private function makeLocation(float $lat, float $lon): Location
     {
-        $location = new Location();
+        $location = new Location;
         $location->latitude = $lat;
         $location->longitude = $lon;
 
@@ -33,7 +33,7 @@ class TripEstimatorTest extends TestCase
 
     private function makeVehicle(float $fuelPer100Km): Vehicle
     {
-        $vehicle = new Vehicle();
+        $vehicle = new Vehicle;
         $vehicle->fuel_consumption_per_100km = $fuelPer100Km;
 
         return $vehicle;
@@ -104,7 +104,7 @@ class TripEstimatorTest extends TestCase
 
     public function test_estimate_throws_exception_when_coordinates_missing(): void
     {
-        $from = new Location(); // latitude/longitude = null
+        $from = new Location; // latitude/longitude = null
         $to = $this->makeLocation(59.9343, 30.3351);
 
         $this->expectException(InvalidArgumentException::class);

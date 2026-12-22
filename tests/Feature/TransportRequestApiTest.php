@@ -9,14 +9,14 @@ use App\Enums\TransportRequestStatus;
 use App\Enums\TripStatus;
 use App\Enums\UserRole;
 use App\Enums\VehicleStatus;
+use App\Models\CargoType;
+use App\Models\Counterparty;
 use App\Models\Driver;
 use App\Models\Location;
 use App\Models\TransportRequest;
 use App\Models\Trip;
 use App\Models\User;
 use App\Models\Vehicle;
-use App\Models\Counterparty;
-use App\Models\CargoType;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Laravel\Sanctum\Sanctum;
 use Tests\TestCase;
@@ -73,7 +73,7 @@ class TransportRequestApiTest extends TestCase
         $response = $this->getJson('/api/transport-requests');
 
         $response->assertStatus(200)
-                 ->assertJsonCount(3, 'data');
+            ->assertJsonCount(3, 'data');
     }
 
     public function test_manager_sees_only_his_requests(): void
@@ -87,7 +87,7 @@ class TransportRequestApiTest extends TestCase
         $response = $this->getJson('/api/transport-requests');
 
         $response->assertStatus(200)
-                 ->assertJsonCount(2, 'data');
+            ->assertJsonCount(2, 'data');
     }
 
     public function test_guest_cannot_get_list(): void
@@ -117,8 +117,8 @@ class TransportRequestApiTest extends TestCase
         $response = $this->postJson('/api/transport-requests', $data);
 
         $response->assertStatus(201)
-                 ->assertJsonPath('data.status', TransportRequestStatus::NEW->value)
-                 ->assertJsonPath('data.created_by', $manager->id);
+            ->assertJsonPath('data.status', TransportRequestStatus::NEW->value)
+            ->assertJsonPath('data.created_by', $manager->id);
 
         $this->assertDatabaseHas('transport_requests', [
             'created_by' => $manager->id,
@@ -142,28 +142,28 @@ class TransportRequestApiTest extends TestCase
         ]);
 
         $response->assertStatus(422)
-                 ->assertJsonValidationErrors(['counterparty_id', 'cargo_weight_kg']);
+            ->assertJsonValidationErrors(['counterparty_id', 'cargo_weight_kg']);
     }
 
-	public function test_driver_cannot_create_request(): void
-	{
-		$this->actingAsRole(UserRole::DRIVER->value);
+    public function test_driver_cannot_create_request(): void
+    {
+        $this->actingAsRole(UserRole::DRIVER->value);
 
-		$data = [
-			'counterparty_id' => Counterparty::factory()->create()->id,
-			'cargo_type_id' => CargoType::factory()->create()->id,
-			'from_location_id' => Location::factory()->create()->id,
-			'to_location_id' => Location::factory()->create()->id,
-			'cargo_weight_kg' => 1000,
-			'priority' => 'normal',
-			'requested_pickup_at' => now()->addDay()->toIso8601String(),
-			'requested_delivery_at' => now()->addDays(2)->toIso8601String(),
-		];
+        $data = [
+            'counterparty_id' => Counterparty::factory()->create()->id,
+            'cargo_type_id' => CargoType::factory()->create()->id,
+            'from_location_id' => Location::factory()->create()->id,
+            'to_location_id' => Location::factory()->create()->id,
+            'cargo_weight_kg' => 1000,
+            'priority' => 'normal',
+            'requested_pickup_at' => now()->addDay()->toIso8601String(),
+            'requested_delivery_at' => now()->addDays(2)->toIso8601String(),
+        ];
 
-		$response = $this->postJson('/api/transport-requests', $data);
+        $response = $this->postJson('/api/transport-requests', $data);
 
-		$response->assertStatus(403);
-	}
+        $response->assertStatus(403);
+    }
 
     // --- show ---
 
@@ -175,7 +175,7 @@ class TransportRequestApiTest extends TestCase
         $response = $this->getJson("/api/transport-requests/{$request->id}");
 
         $response->assertStatus(200)
-                 ->assertJsonPath('data.id', $request->id);
+            ->assertJsonPath('data.id', $request->id);
     }
 
     public function test_manager_cannot_view_foreign_request(): void
@@ -209,7 +209,7 @@ class TransportRequestApiTest extends TestCase
         ]);
 
         $response->assertStatus(200)
-                 ->assertJsonPath('data.cargo_weight_kg', 2000);
+            ->assertJsonPath('data.cargo_weight_kg', 2000);
     }
 
     // --- destroy ---
@@ -245,7 +245,7 @@ class TransportRequestApiTest extends TestCase
         $response = $this->postJson("/api/transport-requests/{$request->id}/plan");
 
         $response->assertStatus(200)
-                 ->assertJsonPath('data.status', TransportRequestStatus::PLANNED->value);
+            ->assertJsonPath('data.status', TransportRequestStatus::PLANNED->value);
 
         $this->assertGreaterThan(0, $response->json('data.estimated_distance_km'));
         $this->assertGreaterThan(0, $response->json('data.estimated_cost'));
@@ -276,7 +276,7 @@ class TransportRequestApiTest extends TestCase
         ]);
 
         $response->assertStatus(200)
-                 ->assertJsonPath('data.status', TransportRequestStatus::ASSIGNED->value);
+            ->assertJsonPath('data.status', TransportRequestStatus::ASSIGNED->value);
 
         $this->assertDatabaseHas('trips', [
             'transport_request_id' => $request->id,
@@ -337,7 +337,7 @@ class TransportRequestApiTest extends TestCase
         $response = $this->postJson("/api/transport-requests/{$request->id}/start");
 
         $response->assertStatus(200)
-                 ->assertJsonPath('data.status', TransportRequestStatus::IN_TRANSIT->value);
+            ->assertJsonPath('data.status', TransportRequestStatus::IN_TRANSIT->value);
 
         $trip = Trip::where('transport_request_id', $request->id)->first();
         $this->assertEquals(TripStatus::STARTED->value, $trip->status);
@@ -365,7 +365,7 @@ class TransportRequestApiTest extends TestCase
         ]);
 
         $response->assertStatus(200)
-                 ->assertJsonPath('data.status', TransportRequestStatus::DELIVERED->value);
+            ->assertJsonPath('data.status', TransportRequestStatus::DELIVERED->value);
 
         $trip = Trip::where('transport_request_id', $request->id)->first();
         $this->assertEquals(TripStatus::COMPLETED->value, $trip->status);
@@ -383,7 +383,7 @@ class TransportRequestApiTest extends TestCase
         $response = $this->postJson("/api/transport-requests/{$request->id}/close");
 
         $response->assertStatus(200)
-                 ->assertJsonPath('data.status', TransportRequestStatus::CLOSED->value);
+            ->assertJsonPath('data.status', TransportRequestStatus::CLOSED->value);
     }
 
     // --- cancel ---
@@ -398,7 +398,7 @@ class TransportRequestApiTest extends TestCase
         ]);
 
         $response->assertStatus(200)
-                 ->assertJsonPath('data.status', TransportRequestStatus::CANCELLED->value);
+            ->assertJsonPath('data.status', TransportRequestStatus::CANCELLED->value);
 
         $this->assertDatabaseHas('request_status_history', [
             'transport_request_id' => $request->id,
@@ -422,7 +422,7 @@ class TransportRequestApiTest extends TestCase
         $response = $this->postJson("/api/transport-requests/{$request->id}/cancel");
 
         $response->assertStatus(200)
-                 ->assertJsonPath('data.status', TransportRequestStatus::CANCELLED->value);
+            ->assertJsonPath('data.status', TransportRequestStatus::CANCELLED->value);
 
         $this->assertEquals(VehicleStatus::AVAILABLE->value, $vehicle->fresh()->status);
         $this->assertEquals(DriverStatus::AVAILABLE->value, $driver->fresh()->status);

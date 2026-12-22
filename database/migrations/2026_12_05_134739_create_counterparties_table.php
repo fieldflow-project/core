@@ -15,13 +15,13 @@ return new class extends Migration
     {
         Schema::create('counterparties', function (Blueprint $table) {
             $table->id();
-			$table->string('name');
-			$table->string('inn');
-			$table->string('contract_person');
-			$table->string('phone');
-			$table->string('email');
-			$table->string('address');
-			$table->boolean('is_active')->default(true);
+            $table->string('name');
+            $table->string('inn');
+            $table->string('contract_person');
+            $table->string('phone');
+            $table->string('email');
+            $table->string('address');
+            $table->boolean('is_active')->default(true);
             $table->timestamps();
         });
     }
@@ -34,4 +34,3 @@ return new class extends Migration
         Schema::dropIfExists('counterparties');
     }
 };
-

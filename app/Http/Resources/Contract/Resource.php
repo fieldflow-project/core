@@ -20,6 +20,6 @@ class Resource extends JsonResource
             'amount_limit' => (float) $this->amount_limit,
             'status' => $this->status,
             'created_at' => $this->created_at?->toDateTimeString(),
-		];
+        ];
     }
 }

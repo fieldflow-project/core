@@ -4,11 +4,10 @@ declare(strict_types=1);
 
 namespace Database\Factories;
 
-use App\Models\User;
+use App\Enums\UserRole;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
-use App\Enums\UserRole;
 
 class UserFactory extends Factory
 {
@@ -21,8 +20,8 @@ class UserFactory extends Factory
             'email' => fake()->unique()->safeEmail(),
             'email_verified_at' => now(),
             'password' => Hash::make('password'),
-			'role' => $this->faker->randomElement(UserRole::cases()),
-			'is_active' => true,
+            'role' => $this->faker->randomElement(UserRole::cases()),
+            'is_active' => true,
             'remember_token' => Str::random(10),
         ];
     }
@@ -36,7 +35,7 @@ class UserFactory extends Factory
 
     public function inactive(): static
     {
-        return $this->state(fn () => ['is_active' => false,]);
+        return $this->state(fn () => ['is_active' => false]);
     }
 
     public function dispatcher(): static

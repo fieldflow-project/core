@@ -4,10 +4,9 @@ declare(strict_types=1);
 
 namespace App\Http\Requests\Vehicle;
 
-use Illuminate\Contracts\Validation\ValidationRule;
-use Illuminate\Foundation\Http\FormRequest;
-use App\Enums\VehicleType;
 use App\Enums\VehicleStatus;
+use App\Enums\VehicleType;
+use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
 class StoreRequest extends FormRequest
@@ -22,10 +21,10 @@ class StoreRequest extends FormRequest
         return [
             'plate_number' => ['required', 'string', 'max:20', 'unique:vehicles,plate_number'],
             'type' => [Rule::enum(VehicleType::class)],
-            'capacity_kg' => ['required', 'numeric', ],
-            'fuel_consumption_per_100km' => ['required', 'numeric', ],
+            'capacity_kg' => ['required', 'numeric'],
+            'fuel_consumption_per_100km' => ['required', 'numeric'],
             'status' => [Rule::enum(VehicleStatus::class)],
-            'is_active' => ['nullable', 'boolean', ],
+            'is_active' => ['nullable', 'boolean'],
         ];
     }
 }

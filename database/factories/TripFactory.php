@@ -4,9 +4,7 @@ declare(strict_types=1);
 
 namespace Database\Factories;
 
-use App\Enums\DriverStatus;
 use App\Enums\TripStatus;
-use App\Enums\VehicleStatus;
 use App\Models\Driver;
 use App\Models\TransportRequest;
 use App\Models\Vehicle;

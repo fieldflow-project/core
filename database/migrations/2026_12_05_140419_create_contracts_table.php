@@ -19,7 +19,7 @@ return new class extends Migration
             $table->dateTime('signed_at');
             $table->dateTime('valid_until');
             $table->decimal('amount_limit', 12, 2);
-            $table->enum('status', ['active', 'expired', 'closed',]);
+            $table->enum('status', ['active', 'expired', 'closed']);
             $table->timestamps();
 
             $table->foreignId('counterparty_id')->constrained()->cascadeOnDelete();
@@ -34,5 +34,3 @@ return new class extends Migration
         Schema::dropIfExists('contracts');
     }
 };
-
-

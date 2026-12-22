@@ -7,7 +7,6 @@ namespace App\Policies;
 use App\Enums\UserRole;
 use App\Models\User;
 use App\Models\Vehicle;
-use Illuminate\Auth\Access\Response;
 
 class VehiclePolicy
 {
@@ -23,26 +22,26 @@ class VehiclePolicy
 
     public function create(User $user): bool
     {
-        return in_array($user->role, [UserRole::ADMIN->value, UserRole::DISPATCHER->value,], true);
+        return in_array($user->role, [UserRole::ADMIN->value, UserRole::DISPATCHER->value], true);
     }
 
     public function update(User $user, Vehicle $vehicle): bool
     {
-        return in_array($user->role, [UserRole::ADMIN->value, UserRole::DISPATCHER->value,], true);
+        return in_array($user->role, [UserRole::ADMIN->value, UserRole::DISPATCHER->value], true);
     }
 
     public function delete(User $user, Vehicle $vehicle): bool
     {
-        return in_array($user->role, [UserRole::ADMIN->value, UserRole::DISPATCHER->value,], true);
+        return in_array($user->role, [UserRole::ADMIN->value, UserRole::DISPATCHER->value], true);
     }
 
     public function restore(User $user, Vehicle $vehicle): bool
     {
-        return in_array($user->role, [UserRole::ADMIN->value, UserRole::DISPATCHER->value,], true);
+        return in_array($user->role, [UserRole::ADMIN->value, UserRole::DISPATCHER->value], true);
     }
 
     public function forceDelete(User $user, Vehicle $vehicle): bool
     {
-        return in_array($user->role, [UserRole::ADMIN->value, UserRole::DISPATCHER->value,], true);
+        return in_array($user->role, [UserRole::ADMIN->value, UserRole::DISPATCHER->value], true);
     }
 }

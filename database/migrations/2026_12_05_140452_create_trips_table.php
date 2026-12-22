@@ -18,7 +18,7 @@ return new class extends Migration
             $table->integer('transport_request_id')->unsigned();
             $table->integer('vehicle_id')->unsigned();
             $table->integer('driver_id')->unsigned();
-            $table->enum('status', ['assigned', 'started', 'completed', 'cancelled',])->default('cancelled')->index();
+            $table->enum('status', ['assigned', 'started', 'completed', 'cancelled'])->default('cancelled')->index();
             $table->datetime('started_at')->nullable();
             $table->datetime('completed_at')->nullable();
             $table->decimal('actual_distance_km')->nullable();
@@ -43,6 +43,3 @@ return new class extends Migration
         Schema::dropIfExists('trips');
     }
 };
-
-
-

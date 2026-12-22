@@ -6,12 +6,12 @@ namespace Tests\Feature;
 
 use App\Enums\UserRole;
 use App\Models\AuditLog;
+use App\Models\CargoType;
+use App\Models\Counterparty;
+use App\Models\Location;
 use App\Models\TransportRequest;
 use App\Models\User;
 use Laravel\Sanctum\Sanctum;
-use App\Models\Counterparty;
-use App\Models\CargoType;
-use App\Models\Location;
 
 class AuditLogApiTest extends ApiTestCase
 {
@@ -27,7 +27,7 @@ class AuditLogApiTest extends ApiTestCase
         $response = $this->getJson('/api/audit-logs');
 
         $response->assertStatus(200)
-                 ->assertJsonCount(3, 'data');
+            ->assertJsonCount(3, 'data');
     }
 
     public function test_manager_cannot_get_audit_log(): void
@@ -86,10 +86,10 @@ class AuditLogApiTest extends ApiTestCase
         $response = $this->getJson('/api/audit-logs');
 
         $response->assertStatus(200)
-                 ->assertJsonPath('data.0.action', 'created')
-                 ->assertJsonPath('data.0.entity_type', TransportRequest::class)
-                 ->assertJsonPath('data.0.entity_id', 42)
-                 ->assertJsonPath('data.0.user_id', $user->id);
+            ->assertJsonPath('data.0.action', 'created')
+            ->assertJsonPath('data.0.entity_type', TransportRequest::class)
+            ->assertJsonPath('data.0.entity_id', 42)
+            ->assertJsonPath('data.0.user_id', $user->id);
     }
 
     // --- Сортировка ---
@@ -102,8 +102,8 @@ class AuditLogApiTest extends ApiTestCase
         $response = $this->getJson('/api/audit-logs');
 
         $response->assertStatus(200)
-                 ->assertJsonPath('data.0.id', $new->id)
-                 ->assertJsonPath('data.1.id', $old->id);
+            ->assertJsonPath('data.0.id', $new->id)
+            ->assertJsonPath('data.1.id', $old->id);
     }
 
     // --- Пагинация ---
@@ -115,12 +115,12 @@ class AuditLogApiTest extends ApiTestCase
         $response = $this->getJson('/api/audit-logs');
 
         $response->assertStatus(200)
-                 ->assertJsonCount(15, 'data')
-                 ->assertJsonStructure([
-                     'data',
-                     'links',
-                     'meta' => ['current_page', 'total', 'per_page', 'last_page'],
-                 ]);
+            ->assertJsonCount(15, 'data')
+            ->assertJsonStructure([
+                'data',
+                'links',
+                'meta' => ['current_page', 'total', 'per_page', 'last_page'],
+            ]);
     }
 
     // --- Интеграция с Observer ---

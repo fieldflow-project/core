@@ -19,7 +19,7 @@ return new class extends Migration
             $table->integer('to_location_id')->unsigned();
             $table->decimal('cargo_weight_kg', total: 8, places: 2);
             $table->text('cargo_description')->nullable();
-            $table->enum('priority', ['low', 'normal', 'high', 'critical',]);
+            $table->enum('priority', ['low', 'normal', 'high', 'critical']);
             $table->datetime('requested_pickup_at');
             $table->datetime('requested_delivery_at');
             $table->enum('status', ['new', 'planned', 'assigned', 'in_transit', 'delivered', 'closed', 'cancelled']);
@@ -47,11 +47,8 @@ return new class extends Migration
     /**
      * Reverse the migrations.
      */
-     public function down(): void
+    public function down(): void
     {
         Schema::dropIfExists('transport_requests');
     }
 };
-
-
-

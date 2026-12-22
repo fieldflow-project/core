@@ -10,14 +10,12 @@ use App\Enums\VehicleStatus;
 use App\Models\Driver;
 use App\Models\TransportRequest;
 use App\Models\Trip;
+use App\Models\User;
 use App\Models\Vehicle;
 use App\Services\TransportRequestStateMachine;
-use Illuminate\Foundation\Testing\RefreshDatabase;
-use Tests\TestCase;
 
 class TripApiTest extends ApiTestCase
 {
-
     public function test_trip_belongs_to_transport_request(): void
     {
         $trip = Trip::factory()->create();
@@ -42,7 +40,7 @@ class TripApiTest extends ApiTestCase
     public function test_trip_is_created_on_assign(): void
     {
         $stateMachine = app(TransportRequestStateMachine::class);
-        $user = \App\Models\User::factory()->create(['role' => 'dispatcher']);
+        $user = User::factory()->create(['role' => 'dispatcher']);
 
         $request = TransportRequest::factory()->create(['status' => 'planned']);
         $vehicle = Vehicle::factory()->create(['status' => VehicleStatus::AVAILABLE->value, 'capacity_kg' => 5000]);
@@ -61,7 +59,7 @@ class TripApiTest extends ApiTestCase
     public function test_trip_status_changes_on_start_and_complete(): void
     {
         $stateMachine = app(TransportRequestStateMachine::class);
-        $user = \App\Models\User::factory()->create(['role' => 'dispatcher']);
+        $user = User::factory()->create(['role' => 'dispatcher']);
 
         $request = TransportRequest::factory()->create(['status' => 'planned']);
         $vehicle = Vehicle::factory()->create(['status' => VehicleStatus::AVAILABLE->value, 'capacity_kg' => 5000]);
@@ -87,7 +85,7 @@ class TripApiTest extends ApiTestCase
     public function test_trip_is_deleted_on_cancel_from_assigned(): void
     {
         $stateMachine = app(TransportRequestStateMachine::class);
-        $user = \App\Models\User::factory()->create(['role' => 'dispatcher']);
+        $user = User::factory()->create(['role' => 'dispatcher']);
 
         $request = TransportRequest::factory()->create(['status' => 'planned']);
         $vehicle = Vehicle::factory()->create(['status' => VehicleStatus::AVAILABLE->value, 'capacity_kg' => 5000]);

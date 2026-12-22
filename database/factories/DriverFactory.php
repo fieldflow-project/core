@@ -4,11 +4,10 @@ declare(strict_types=1);
 
 namespace Database\Factories;
 
-use App\Models\Driver;
-use Illuminate\Database\Eloquent\Factories\Factory;
-use App\Enums\DriverStatus;
 use App\Enums\DriverLicenseCategory;
+use App\Enums\DriverStatus;
 use App\Models\User;
+use Illuminate\Database\Eloquent\Factories\Factory;
 
 class DriverFactory extends Factory
 {

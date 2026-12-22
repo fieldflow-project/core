@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers\Api;
 
-use App\Enums\UserRole;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\Dashboard\OverdueResource;
 use App\Http\Resources\Dashboard\VehicleLoadResource;

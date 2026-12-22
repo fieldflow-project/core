@@ -10,7 +10,6 @@ use App\Enums\TripStatus;
 use App\Enums\VehicleStatus;
 use App\Models\Driver;
 use App\Models\Location;
-use App\Models\RequestStatusHistory;
 use App\Models\TransportRequest;
 use App\Models\Trip;
 use App\Models\User;
@@ -24,6 +23,7 @@ class TransportRequestStateMachineTest extends TestCase
     use RefreshDatabase;
 
     private TransportRequestStateMachine $stateMachine;
+
     private User $user;
 
     protected function setUp(): void

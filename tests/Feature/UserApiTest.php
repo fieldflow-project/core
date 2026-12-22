@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Tests\Feature;
 
 use App\Models\User;
-use Illuminate\Support\Facades\Hash;
 
 class UserApiTest extends ApiTestCase
 {
@@ -16,7 +15,7 @@ class UserApiTest extends ApiTestCase
         $response = $this->getJson('/api/users');
 
         $response->assertStatus(200)
-                 ->assertJsonCount(4, 'data'); // 3 + админ из ApiTestCase
+            ->assertJsonCount(4, 'data'); // 3 + админ из ApiTestCase
     }
 
     public function test_can_create_user(): void
@@ -42,7 +41,7 @@ class UserApiTest extends ApiTestCase
         $response = $this->postJson('/api/users', $userData);
 
         $response->assertStatus(422)
-                 ->assertJsonValidationErrors('email');
+            ->assertJsonValidationErrors('email');
     }
 
     public function test_can_get_user(): void
@@ -52,7 +51,7 @@ class UserApiTest extends ApiTestCase
         $response = $this->getJson("/api/users/{$user->id}");
 
         $response->assertStatus(200)
-                 ->assertJsonPath('data.email', $user->email);
+            ->assertJsonPath('data.email', $user->email);
     }
 
     public function test_can_update_user(): void
@@ -69,7 +68,7 @@ class UserApiTest extends ApiTestCase
         $response = $this->putJson("/api/users/{$user->id}", $updateData);
 
         $response->assertStatus(200)
-                 ->assertJsonPath('data.name', 'Updated Name');
+            ->assertJsonPath('data.name', 'Updated Name');
     }
 
     public function test_admin_cannot_delete_self(): void

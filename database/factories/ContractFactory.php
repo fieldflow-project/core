@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace Database\Factories;
 
-use App\Models\Counterparty;
 use App\Enums\ContractStatus;
+use App\Models\Counterparty;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class ContractFactory extends Factory
