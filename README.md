@@ -18,6 +18,7 @@
    ```bash
    git clone git@github.com:твой_аккаунт/core.git
    cd core
+   ```
 3. Скопируйте файл окружения и настройте его:
    ```bash
    cp .env.example .env
@@ -44,5 +45,5 @@ Swagger UI: [http://localhost:8000/api/documentation](http://localhost:8000/api/
 * [x] Расчёты (TripEstimator)
 * [x] Swagger/OpenAPI для всех эндпоинтов
 * [x] Аудит
-* [] Дашборд диспетчера
+* [x] Дашборд диспетчера
 * [] Pint, PHPStan, rate limiting

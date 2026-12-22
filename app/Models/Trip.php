@@ -11,6 +11,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use App\Models\TransportRequest;
 use App\Models\Vehicle;
 use App\Models\Driver;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 #[Table('trips')]
 #[Fillable([
@@ -26,6 +27,7 @@ use App\Models\Driver;
 ])]
 class Trip extends Model
 {
+	use HasFactory;
 
 	protected function casts(): array
 	{

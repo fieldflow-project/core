@@ -13,6 +13,8 @@ use App\Models\Contract;
 use App\Models\Location;
 use App\Models\CargoType;
 use App\Models\User;
+use App\Enums\UserRole;
+use Illuminate\Support\Facades\Gate;
 use App\Observers\TransportRequestObserver;
 use App\Observers\DriverObserver;
 use App\Observers\VehicleObserver;
@@ -40,5 +42,12 @@ class AppServiceProvider extends ServiceProvider
 		Contract::observe(ContractObserver::class);
 		Location::observe(LocationObserver::class);
 		CargoType::observe(CargoTypeObserver::class);
+		
+        Gate::define('view-dashboard', function (User $user): bool {
+            return in_array($user->role, [
+                UserRole::ADMIN->value,
+                UserRole::DISPATCHER->value,
+            ], true);
+        });
     }
 }

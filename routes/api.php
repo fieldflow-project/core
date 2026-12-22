@@ -12,6 +12,7 @@ use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\UserController;
 use App\Http\Controllers\Api\AuditLogController;
 use App\Http\Controllers\Api\TransportRequestController;
+use App\Http\Controllers\Api\DashboardController;
 
 Route::get('/user', function (Request $request) {
     return $request->user();
@@ -27,6 +28,12 @@ Route::middleware('auth:sanctum')->group(function() {
 	Route::get('audit-logs', [AuditLogController::class, 'index']);
 	
 	Route::apiResource('users', UserController::class);
+
+	Route::middleware('can:view-dashboard')->group(function () {
+		Route::get('dashboard/summary', [DashboardController::class, 'summary']);
+		Route::get('dashboard/overdue', [DashboardController::class, 'overdue']);
+		Route::get('dashboard/vehicle-load', [DashboardController::class, 'vehicleLoad']);
+	});
 
 	Route::apiResource('counterparties', CounterpartyController::class);
 	Route::apiResource('vehicles', VehicleController::class);
