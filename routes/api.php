@@ -10,6 +10,7 @@ use App\Http\Controllers\Api\DriverController;
 use App\Http\Controllers\Api\ContractController;
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\UserController;
+use App\Http\Controllers\Api\AuditLogController;
 use App\Http\Controllers\Api\TransportRequestController;
 
 Route::get('/user', function (Request $request) {
@@ -22,6 +23,8 @@ Route::middleware('auth:sanctum')->group(function() {
 	Route::post('/logout', [AuthController::class, 'logout']);
 	
 	Route::get('/me', [AuthController::class, 'me']);
+	
+	Route::get('audit-logs', [AuditLogController::class, 'index']);
 	
 	Route::apiResource('users', UserController::class);
 

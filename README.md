@@ -43,6 +43,6 @@ Swagger UI: [http://localhost:8000/api/documentation](http://localhost:8000/api/
 * [x] Жизненный цикл заявок (State Machine)
 * [x] Расчёты (TripEstimator)
 * [x] Swagger/OpenAPI для всех эндпоинтов
-* [] Аудит
+* [x] Аудит
 * [] Дашборд диспетчера
 * [] Pint, PHPStan, rate limiting

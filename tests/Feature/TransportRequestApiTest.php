@@ -15,6 +15,8 @@ use App\Models\TransportRequest;
 use App\Models\Trip;
 use App\Models\User;
 use App\Models\Vehicle;
+use App\Models\Counterparty;
+use App\Models\CargoType;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Laravel\Sanctum\Sanctum;
 use Tests\TestCase;
@@ -102,8 +104,8 @@ class TransportRequestApiTest extends TestCase
         $manager = $this->actingAsRole(UserRole::MANAGER->value);
 
         $data = [
-            'counterparty_id' => \App\Models\Counterparty::factory()->create()->id,
-            'cargo_type_id' => \App\Models\CargoType::factory()->create()->id,
+            'counterparty_id' => Counterparty::factory()->create()->id,
+            'cargo_type_id' => CargoType::factory()->create()->id,
             'from_location_id' => Location::factory()->create()->id,
             'to_location_id' => Location::factory()->create()->id,
             'cargo_weight_kg' => 1000,
@@ -148,8 +150,8 @@ class TransportRequestApiTest extends TestCase
 		$this->actingAsRole(UserRole::DRIVER->value);
 
 		$data = [
-			'counterparty_id' => \App\Models\Counterparty::factory()->create()->id,
-			'cargo_type_id' => \App\Models\CargoType::factory()->create()->id,
+			'counterparty_id' => Counterparty::factory()->create()->id,
+			'cargo_type_id' => CargoType::factory()->create()->id,
 			'from_location_id' => Location::factory()->create()->id,
 			'to_location_id' => Location::factory()->create()->id,
 			'cargo_weight_kg' => 1000,
