@@ -40,5 +40,9 @@ Swagger UI: [http://localhost:8000/api/documentation](http://localhost:8000/api/
 * [x] Проектирование схемы БД (миграции и модели)
 * [x] Реализация аутентификации и ролей (RBAC)
 * [x] CRUD для справочников (контрагенты, транспорт, водители)
-* [] Жизненный цикл заявок (State Machine)
+* [x] Жизненный цикл заявок (State Machine)
+* [x] Расчёты (TripEstimator)
+* [x] Swagger/OpenAPI для всех эндпоинтов
+* [] Аудит
 * [] Дашборд диспетчера
+* [] Pint, PHPStan, rate limiting
