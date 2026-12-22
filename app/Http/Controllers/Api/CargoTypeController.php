@@ -131,7 +131,7 @@ class CargoTypeController extends Controller
             new OA\Response(response: 403, description: 'Доступ запрещён'),
         ]
     )]
-    public function destroy(CargoType $cargoType): JsonResponse
+    public function destroy(CargoType $cargoType): Response
     {
         $this->authorize('delete', $cargoType);
 

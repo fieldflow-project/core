@@ -1,8 +1,8 @@
 <?php 
 
-declare(strict_type=-1);
+declare(strict_types=1);
 
-namespace Database/Seeder;
+namespace Database\Seeder;
 
 use App\Models\User;
 use Illuminate\Database\Seeder;

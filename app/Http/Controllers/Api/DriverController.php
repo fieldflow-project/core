@@ -137,7 +137,7 @@ class DriverController extends Controller
             new OA\Response(response: 403, description: 'Доступ запрещён'),
         ]
     )]
-    public function destroy(Driver $driver): JsonResponse
+    public function destroy(Driver $driver): Response
     {
         $this->authorize('delete', $driver);
 

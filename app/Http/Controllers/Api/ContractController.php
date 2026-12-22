@@ -137,7 +137,7 @@ class ContractController extends Controller
             new OA\Response(response: 403, description: 'Доступ запрещён'),
         ]
     )]
-    public function destroy(Contract $contract): JsonResponse
+    public function destroy(Contract $contract): Response
     {
         $this->authorize('delete', $contract);
 

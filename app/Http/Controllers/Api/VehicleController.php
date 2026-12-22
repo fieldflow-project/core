@@ -137,7 +137,7 @@ class VehicleController extends Controller
             new OA\Response(response: 403, description: 'Доступ запрещён'),
         ]
     )]
-    public function destroy(Vehicle $vehicle): JsonResponse
+    public function destroy(Vehicle $vehicle): Response
     {
         $this->authorize('delete', $vehicle);
 

@@ -137,7 +137,7 @@ class LocationController extends Controller
             new OA\Response(response: 403, description: 'Доступ запрещён'),
         ]
     )]
-    public function destroy(Location $location): JsonResponse
+    public function destroy(Location $location): Response
     {
         $this->authorize('delete', $location);
 

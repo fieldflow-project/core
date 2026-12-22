@@ -46,4 +46,4 @@ Swagger UI: [http://localhost:8000/api/documentation](http://localhost:8000/api/
 * [x] Swagger/OpenAPI для всех эндпоинтов
 * [x] Аудит
 * [x] Дашборд диспетчера
-* [] Pint, PHPStan, rate limiting
+* [x] Pint, PHPStan, rate limiting

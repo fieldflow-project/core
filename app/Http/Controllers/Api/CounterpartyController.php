@@ -139,7 +139,7 @@ class CounterpartyController extends Controller
             new OA\Response(response: 403, description: 'Доступ запрещён'),
         ]
     )]
-    public function destroy(Counterparty $counterparty): JsonResponse
+    public function destroy(Counterparty $counterparty): Response
     {
         $this->authorize('delete', $counterparty);
 

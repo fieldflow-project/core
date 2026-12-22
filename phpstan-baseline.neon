@@ -1,0 +1,739 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Method App\\Http\\Controllers\\Api\\CargoTypeController\:\:destroy\(\) has invalid return type App\\Http\\Controllers\\Api\\Response\.$#'
+			identifier: class.notFound
+			count: 1
+			path: app/Http/Controllers/Api/CargoTypeController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Api\\CargoTypeController\:\:destroy\(\) should return App\\Http\\Controllers\\Api\\Response but returns Illuminate\\Http\\Response\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Http/Controllers/Api/CargoTypeController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Api\\ContractController\:\:destroy\(\) has invalid return type App\\Http\\Controllers\\Api\\Response\.$#'
+			identifier: class.notFound
+			count: 1
+			path: app/Http/Controllers/Api/ContractController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Api\\ContractController\:\:destroy\(\) should return App\\Http\\Controllers\\Api\\Response but returns Illuminate\\Http\\Response\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Http/Controllers/Api/ContractController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Api\\CounterpartyController\:\:destroy\(\) has invalid return type App\\Http\\Controllers\\Api\\Response\.$#'
+			identifier: class.notFound
+			count: 1
+			path: app/Http/Controllers/Api/CounterpartyController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Api\\CounterpartyController\:\:destroy\(\) should return App\\Http\\Controllers\\Api\\Response but returns Illuminate\\Http\\Response\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Http/Controllers/Api/CounterpartyController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Api\\DriverController\:\:destroy\(\) has invalid return type App\\Http\\Controllers\\Api\\Response\.$#'
+			identifier: class.notFound
+			count: 1
+			path: app/Http/Controllers/Api/DriverController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Api\\DriverController\:\:destroy\(\) should return App\\Http\\Controllers\\Api\\Response but returns Illuminate\\Http\\Response\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Http/Controllers/Api/DriverController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Api\\LocationController\:\:destroy\(\) has invalid return type App\\Http\\Controllers\\Api\\Response\.$#'
+			identifier: class.notFound
+			count: 1
+			path: app/Http/Controllers/Api/LocationController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Api\\LocationController\:\:destroy\(\) should return App\\Http\\Controllers\\Api\\Response but returns Illuminate\\Http\\Response\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Http/Controllers/Api/LocationController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Api\\VehicleController\:\:destroy\(\) has invalid return type App\\Http\\Controllers\\Api\\Response\.$#'
+			identifier: class.notFound
+			count: 1
+			path: app/Http/Controllers/Api/VehicleController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Api\\VehicleController\:\:destroy\(\) should return App\\Http\\Controllers\\Api\\Response but returns Illuminate\\Http\\Response\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Http/Controllers/Api/VehicleController.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\AuditLog\\Resource\:\:\$action\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/AuditLog/Resource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\AuditLog\\Resource\:\:\$created_at\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/AuditLog/Resource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\AuditLog\\Resource\:\:\$entity_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/AuditLog/Resource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\AuditLog\\Resource\:\:\$entity_type\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/AuditLog/Resource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\AuditLog\\Resource\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/AuditLog/Resource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\AuditLog\\Resource\:\:\$payload\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/AuditLog/Resource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\AuditLog\\Resource\:\:\$user\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/AuditLog/Resource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\AuditLog\\Resource\:\:\$user_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/AuditLog/Resource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\CargoType\\Resource\:\:\$description\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/CargoType/Resource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\CargoType\\Resource\:\:\$is_hazardous\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/CargoType/Resource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\CargoType\\Resource\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/CargoType/Resource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\Contract\\Resource\:\:\$amount_limit\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/Contract/Resource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\Contract\\Resource\:\:\$counterparty_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/Contract/Resource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\Contract\\Resource\:\:\$created_at\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/Contract/Resource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\Contract\\Resource\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/Contract/Resource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\Contract\\Resource\:\:\$number\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/Contract/Resource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\Contract\\Resource\:\:\$signed_at\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/Contract/Resource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\Contract\\Resource\:\:\$status\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/Contract/Resource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\Contract\\Resource\:\:\$valid_until\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/Contract/Resource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\Counterparty\\Resource\:\:\$address\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/Counterparty/Resource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\Counterparty\\Resource\:\:\$contact_person\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/Counterparty/Resource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\Counterparty\\Resource\:\:\$created_at\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/Counterparty/Resource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\Counterparty\\Resource\:\:\$email\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/Counterparty/Resource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\Counterparty\\Resource\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/Counterparty/Resource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\Counterparty\\Resource\:\:\$inn\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/Counterparty/Resource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\Counterparty\\Resource\:\:\$is_active\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/Counterparty/Resource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\Counterparty\\Resource\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/Counterparty/Resource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\Counterparty\\Resource\:\:\$phone\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/Counterparty/Resource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\Dashboard\\OverdueResource\:\:\$counterparty\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/Dashboard/OverdueResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\Dashboard\\OverdueResource\:\:\$fromLocation\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/Dashboard/OverdueResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\Dashboard\\OverdueResource\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/Dashboard/OverdueResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\Dashboard\\OverdueResource\:\:\$requested_delivery_at\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/Dashboard/OverdueResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\Dashboard\\OverdueResource\:\:\$status\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/Dashboard/OverdueResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\Dashboard\\OverdueResource\:\:\$toLocation\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/Dashboard/OverdueResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\Dashboard\\VehicleLoadResource\:\:\$capacity_kg\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/Dashboard/VehicleLoadResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\Dashboard\\VehicleLoadResource\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/Dashboard/VehicleLoadResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\Dashboard\\VehicleLoadResource\:\:\$plate_number\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/Dashboard/VehicleLoadResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\Dashboard\\VehicleLoadResource\:\:\$status\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/Dashboard/VehicleLoadResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\Driver\\Resource\:\:\$full_name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/Driver/Resource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\Driver\\Resource\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/Driver/Resource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\Driver\\Resource\:\:\$license_category\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/Driver/Resource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\Driver\\Resource\:\:\$license_number\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/Driver/Resource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\Driver\\Resource\:\:\$phone\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/Driver/Resource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\Driver\\Resource\:\:\$status\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/Driver/Resource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\Driver\\Resource\:\:\$user_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/Driver/Resource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\Location\\Resource\:\:\$address\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/Location/Resource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\Location\\Resource\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/Location/Resource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\Location\\Resource\:\:\$is_active\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/Location/Resource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\Location\\Resource\:\:\$latitude\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/Location/Resource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\Location\\Resource\:\:\$longitude\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/Location/Resource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\Location\\Resource\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/Location/Resource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\Location\\Resource\:\:\$type\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/Location/Resource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\TransportRequest\\Resource\:\:\$assigned_dispatcher_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/TransportRequest/Resource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\TransportRequest\\Resource\:\:\$cargoType\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Http/Resources/TransportRequest/Resource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\TransportRequest\\Resource\:\:\$cargo_description\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/TransportRequest/Resource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\TransportRequest\\Resource\:\:\$cargo_type_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/TransportRequest/Resource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\TransportRequest\\Resource\:\:\$cargo_weight_kg\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/TransportRequest/Resource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\TransportRequest\\Resource\:\:\$contract_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/TransportRequest/Resource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\TransportRequest\\Resource\:\:\$counterparty\.$#'
+			identifier: property.notFound
+			count: 3
+			path: app/Http/Resources/TransportRequest/Resource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\TransportRequest\\Resource\:\:\$counterparty_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/TransportRequest/Resource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\TransportRequest\\Resource\:\:\$created_at\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/TransportRequest/Resource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\TransportRequest\\Resource\:\:\$created_by\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/TransportRequest/Resource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\TransportRequest\\Resource\:\:\$estimated_cost\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/TransportRequest/Resource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\TransportRequest\\Resource\:\:\$estimated_distance_km\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/TransportRequest/Resource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\TransportRequest\\Resource\:\:\$estimated_fuel_l\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/TransportRequest/Resource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\TransportRequest\\Resource\:\:\$fromLocation\.$#'
+			identifier: property.notFound
+			count: 6
+			path: app/Http/Resources/TransportRequest/Resource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\TransportRequest\\Resource\:\:\$from_location_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/TransportRequest/Resource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\TransportRequest\\Resource\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/TransportRequest/Resource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\TransportRequest\\Resource\:\:\$notes\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/TransportRequest/Resource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\TransportRequest\\Resource\:\:\$priority\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/TransportRequest/Resource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\TransportRequest\\Resource\:\:\$requested_delivery_at\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/TransportRequest/Resource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\TransportRequest\\Resource\:\:\$requested_pickup_at\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/TransportRequest/Resource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\TransportRequest\\Resource\:\:\$status\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/TransportRequest/Resource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\TransportRequest\\Resource\:\:\$statusHistory\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/TransportRequest/Resource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\TransportRequest\\Resource\:\:\$toLocation\.$#'
+			identifier: property.notFound
+			count: 6
+			path: app/Http/Resources/TransportRequest/Resource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\TransportRequest\\Resource\:\:\$to_location_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/TransportRequest/Resource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\TransportRequest\\Resource\:\:\$trip\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/TransportRequest/Resource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\TransportRequest\\Resource\:\:\$updated_at\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/TransportRequest/Resource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\User\\Resource\:\:\$created_at\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/User/Resource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\User\\Resource\:\:\$email\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/User/Resource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\User\\Resource\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/User/Resource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\User\\Resource\:\:\$is_active\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/User/Resource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\User\\Resource\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/User/Resource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\User\\Resource\:\:\$role\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/User/Resource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\Vehicle\\Resource\:\:\$capacity_kg\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/Vehicle/Resource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\Vehicle\\Resource\:\:\$fuel_consumption_per_100km\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/Vehicle/Resource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\Vehicle\\Resource\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/Vehicle/Resource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\Vehicle\\Resource\:\:\$isActive\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/Vehicle/Resource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\Vehicle\\Resource\:\:\$plate_number\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/Vehicle/Resource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\Vehicle\\Resource\:\:\$status\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/Vehicle/Resource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\Vehicle\\Resource\:\:\$type\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/Vehicle/Resource.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\User\:\:\$driver\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Models/TransportRequest.php
+
+		-
+			message: '#^Class App\\Observers\\TransportRequest not found\.$#'
+			identifier: class.notFound
+			count: 3
+			path: app/Observers/CargoTypeObserver.php
+
+		-
+			message: '#^Class App\\Observers\\TransportRequest not found\.$#'
+			identifier: class.notFound
+			count: 3
+			path: app/Observers/ContractObserver.php
+
+		-
+			message: '#^Class App\\Observers\\TransportRequest not found\.$#'
+			identifier: class.notFound
+			count: 3
+			path: app/Observers/CounterpartyObserver.php
+
+		-
+			message: '#^Class App\\Observers\\TransportRequest not found\.$#'
+			identifier: class.notFound
+			count: 3
+			path: app/Observers/DriverObserver.php
+
+		-
+			message: '#^Class App\\Observers\\TransportRequest not found\.$#'
+			identifier: class.notFound
+			count: 3
+			path: app/Observers/LocationObserver.php
+
+		-
+			message: '#^Class App\\Observers\\TransportRequest not found\.$#'
+			identifier: class.notFound
+			count: 3
+			path: app/Observers/TripObserver.php
+
+		-
+			message: '#^Class App\\Observers\\TransportRequest not found\.$#'
+			identifier: class.notFound
+			count: 3
+			path: app/Observers/VehicleObserver.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\User\:\:\$driver\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Policies/TransportRequestPolicy.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$driver_id\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Policies/TransportRequestPolicy.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between ''driver'' and ''driver'' will always evaluate to true\.$#'
+			identifier: identical.alwaysTrue
+			count: 1
+			path: app/Policies/TransportRequestPolicy.php
+
+		-
+			message: '#^Unreachable statement \- code above always terminates\.$#'
+			identifier: deadCode.unreachable
+			count: 1
+			path: app/Policies/TransportRequestPolicy.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$driver\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/TransportRequestStateMachine.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$vehicle\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/TransportRequestStateMachine.php
+
+		-
+			message: '#^Parameter \#1 \$fromLocation of class App\\Services\\TripEstimator constructor expects App\\Models\\Location, Illuminate\\Database\\Eloquent\\Model\|null given\.$#'
+			identifier: argument.type
+			count: 2
+			path: app/Services/TransportRequestStateMachine.php
+
+		-
+			message: '#^Parameter \#2 \$toLocation of class App\\Services\\TripEstimator constructor expects App\\Models\\Location, Illuminate\\Database\\Eloquent\\Model\|null given\.$#'
+			identifier: argument.type
+			count: 2
+			path: app/Services/TransportRequestStateMachine.php
+
+		-
+			message: '#^PHPDoc tag @var for property App\\Services\\TripEstimator\:\:\$precision with type float is incompatible with native type int\.$#'
+			identifier: property.phpDocType
+			count: 1
+			path: app/Services/TripEstimator.php
+
+		-
+			message: '#^Result of \|\| is always false\.$#'
+			identifier: booleanOr.alwaysFalse
+			count: 3
+			path: app/Services/TripEstimator.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between float and null will always evaluate to false\.$#'
+			identifier: identical.alwaysFalse
+			count: 4
+			path: app/Services/TripEstimator.php
+
+		-
+			message: '#^Class Database\\Seeders\\UserSeeder not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: database/seeders/DatabaseSeeder.php
