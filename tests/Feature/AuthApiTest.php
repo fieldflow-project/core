@@ -103,4 +103,26 @@ class AuthApiTest extends TestCase
         $response->assertStatus(204);
         $this->assertDatabaseCount('personal_access_tokens', 0);
     }
+	
+	public function test_login_is_rate_limited(): void
+	{
+		User::factory()->create([
+			'email' => 'admin@fieldflow.local',
+			'password' => Hash::make('password'),
+		]);
+
+		// 5 неудачных попыток — каждая возвращает 401
+		for ($i = 0; $i < 5; $i++) {
+			$this->postJson('/api/login', [
+				'email' => 'admin@fieldflow.local',
+				'password' => 'wrong-password',
+			])->assertStatus(401);
+		}
+
+		// 6-я попытка — 429 Too Many Requests
+		$this->postJson('/api/login', [
+			'email' => 'admin@fieldflow.local',
+			'password' => 'wrong-password',
+		])->assertStatus(429);
+	}
 }
